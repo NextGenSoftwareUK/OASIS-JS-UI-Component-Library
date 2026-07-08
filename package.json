@@ -1,25 +1,36 @@
-{
-  "name": "@oasisomniverse/js",
-  "version": "1.0.0",
-  "description": "OASIS Omniverse vanilla JS web component widgets",
-  "keywords": ["oasis", "omniverse", "web-components", "javascript", "widgets"],
-  "author": "NextGenSoftware",
-  "license": "MIT",
-  "repository": {
-    "type": "git",
-    "url": "https://github.com/NextGenSoftwareUK/OASIS-JS-UI-Component-Library.git"
-  },
-  "main": "src/index.js",
-  "module": "src/index.esm.js",
-  "exports": {
-    ".": {
-      "import": "./src/index.esm.js",
-      "require": "./src/index.js"
-    },
-    "./widgets/*": "./src/widgets/*.js"
-  },
-  "files": ["src"],
-  "scripts": {
-    "build": "node scripts/build.js"
-  }
+﻿{
+    "name":  "@oasisomniverse/js",
+    "version":  "1.0.0",
+    "description":  "OASIS Omniverse vanilla JS web component widgets",
+    "keywords":  [
+                     "oasis",
+                     "omniverse",
+                     "web-components",
+                     "javascript",
+                     "widgets"
+                 ],
+    "author":  "NextGenSoftware",
+    "license":  "MIT",
+    "repository":  {
+                       "type":  "git",
+                       "url":  "https://github.com/NextGenSoftwareUK/OASIS-JS-UI-Component-Library.git"
+                   },
+    "main":  "src/index.js",
+    "module":  "src/index.esm.js",
+    "exports":  {
+                    ".":  {
+                              "import":  "./src/index.esm.js",
+                              "require":  "./src/index.js"
+                          },
+                    "./widgets/*":  "./src/widgets/*.js"
+                },
+    "files":  [
+                  "src"
+              ],
+    "scripts":  {
+                    "build":  "node scripts/build.js"
+                },
+    "publishConfig":  {
+                          "access":  "public"
+                      }
 }
