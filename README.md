@@ -494,3 +494,23 @@ All CSS custom properties are exposed on `:root` so you can theme components for
 - [OASIS API Docs](https://oasis-web4.gitbook.io/oasis-web4-docs/)
 - [Developer Portal](https://oportal.oasisomniverse.one)
 - [OASIS Platform](https://oasisomniverse.one)
+
+## Offline-first messaging
+
+Complete chat for any signed-in avatar (OASIS SSO / HerzID): conversations, groups, delivery and read receipts,
+typing, an offline banner, and a message outbox that sends when the network returns. Powered by
+`@oasisomniverse/web4-api/messaging` (>= 2.1.0).
+
+```html
+<oasis-messaging theme="oasis" id="chat"></oasis-messaging>
+<oasis-chat-widget position="bottom-right" id="widget"></oasis-chat-widget>
+<script type="module">
+  import '@oasisomniverse/js/messaging';
+  document.getElementById('chat').client = oasis;    // signed-in OASISClient
+  document.getElementById('widget').client = oasis;
+</script>
+```
+Needs `@oasisomniverse/web4-api` >= 2.1.0 (separate entry, so the main bundle keeps its zero-dependency style).
+
+Theme with CSS variables: `--oasis-chat-bg`, `--oasis-chat-fg`, `--oasis-chat-accent`, `--oasis-chat-muted`,
+`--oasis-chat-bubble-own`, `--oasis-chat-bubble-other`, `--oasis-chat-border` (or `theme="oasis|dark|light"`).
