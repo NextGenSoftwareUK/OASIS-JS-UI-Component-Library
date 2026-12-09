@@ -497,6 +497,8 @@ All CSS custom properties are exposed on `:root` so you can theme components for
 
 ## Offline-first messaging
 
+Encrypted chats: `<oasis-messaging encryption="required">`. Direct chats then show a **Verify** button that opens the safety-number screen, where two people compare device-key numbers. Hide it with `safety-numbers="off"`. Tests: `npm test`. Needs `@oasisomniverse/web4-api` 2.3.0 or later.
+
 Complete chat for any signed-in avatar (OASIS SSO / HerzID): conversations, groups, delivery and read receipts,
 typing, an offline banner, and a message outbox that sends when the network returns. Powered by
 `@oasisomniverse/web4-api/messaging` (>= 2.1.0).

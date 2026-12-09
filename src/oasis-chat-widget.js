@@ -9,7 +9,7 @@ export class OasisChatWidgetElement extends HTMLElement {
   connectedCallback() {
     const avatarId = this.getAttribute('avatar-id') || this.client?.auth?.getSession?.()?.avatarId;
     if (!this.client || !avatarId) return;
-    this._controller = messagingFromClient(this.client, avatarId);
+    this._controller = messagingFromClient(this.client, avatarId, { encryption: this.getAttribute('encryption') || undefined });
     this._controller.start();
 
     const left = this.getAttribute('position') === 'bottom-left';
