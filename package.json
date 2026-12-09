@@ -31,10 +31,16 @@
                   "src"
               ],
     "scripts":  {
-                    "build":  "node scripts/build.js"
+                    "build":  "node scripts/build.js",
+                    "test":  "vitest run"
                 },
+    "devDependencies":  {
+                            "@oasisomniverse/web4-api":  "2.2.0",
+                            "jsdom":  "31.0.1",
+                            "vitest":  "5.1.2"
+                        },
     "peerDependencies":  {
-                             "@oasisomniverse/web4-api":  ">=2.1.0"
+                             "@oasisomniverse/web4-api":  ">=2.2.0"
                          },
     "peerDependenciesMeta":  {
                                  "@oasisomniverse/web4-api":  {
