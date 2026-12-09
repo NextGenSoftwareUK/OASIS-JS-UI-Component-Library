@@ -1,15 +1,18 @@
 import { messagingFromClient } from '@oasisomniverse/web4-api/messaging';
 import './oasis-messaging.js';
+import { messagingEncryption } from './messaging-encryption.js';
 
 /**
  * <oasis-chat-widget position="bottom-right" theme="oasis"></oasis-chat-widget>
  * Set `el.client = oasis` (signed-in OASISClient) and optionally `el.resolveName`.
+ * End-to-end encryption is 'required' by default; opt out with encryption="whenAvailable" or encryption="off"
+ * (local tests only).
  */
 export class OasisChatWidgetElement extends HTMLElement {
   connectedCallback() {
     const avatarId = this.getAttribute('avatar-id') || this.client?.auth?.getSession?.()?.avatarId;
     if (!this.client || !avatarId) return;
-    this._controller = messagingFromClient(this.client, avatarId);
+    this._controller = messagingFromClient(this.client, avatarId, { encryption: messagingEncryption(this.getAttribute('encryption')) });
     this._controller.start();
 
     const left = this.getAttribute('position') === 'bottom-left';

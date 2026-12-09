@@ -1,13 +1,16 @@
 import { messagingFromClient, createMessagingView } from '@oasisomniverse/web4-api/messaging';
+import { messagingEncryption } from './messaging-encryption.js';
 
 /**
  * <oasis-messaging theme="oasis" conversation-id="direct:<avatarId>"></oasis-messaging>
  * Provide the signed-in OASISClient:  el.client = oasis;   (or share an engine: el.controller = controller)
  * Resolve display names with:         el.resolveName = (avatarId) => names[avatarId] ?? avatarId.slice(0, 8);
  * Theme with CSS variables: --oasis-chat-bg, -fg, -accent, -muted, -bubble-own, -bubble-other, -border.
+ * End-to-end encryption is 'required' by default; opt out with encryption="whenAvailable" or encryption="off"
+ * (local tests only). Ignored when a shared `controller` is passed: that engine keeps its own mode.
  */
 export class OasisMessagingElement extends HTMLElement {
-  static get observedAttributes() { return ['theme', 'avatar-id', 'conversation-id']; }
+  static get observedAttributes() { return ['theme', 'avatar-id', 'conversation-id', 'encryption']; }
 
   connectedCallback() {
     if (!this.style.display) this.style.display = 'block';
@@ -32,7 +35,7 @@ export class OasisMessagingElement extends HTMLElement {
       this._owned = null;
       const avatarId = this.getAttribute('avatar-id') || this.client?.auth?.getSession?.()?.avatarId;
       if (!this.client || !avatarId) return;
-      this._owned = messagingFromClient(this.client, avatarId);
+      this._owned = messagingFromClient(this.client, avatarId, { encryption: messagingEncryption(this.getAttribute('encryption')) });
       this._owned.start();
       controller = this._owned;
     }
