@@ -27,7 +27,7 @@ class OasisViewAvatarKarma {
   async _load() {
     const body = this._overlay.querySelector('#oasis-vak-body');
     try {
-      const r = await fetch(`${this._apiUrl}/api/karma/avatar/${this._avatarId}`);
+      const r = await fetch(`${this._apiUrl}/api/karma/avatar/${oasisPathSegment(this._avatarId)}`);
       const data = await r.json();
       const k = data.result || data;
       body.innerHTML = `<div class="oasis-stat-row">

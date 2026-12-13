@@ -41,7 +41,7 @@ class OasisLoadData {
     btn.textContent = 'Loading…'; btn.disabled = true;
     try {
       const prov = this._overlay.querySelector('#oasis-ld-prov').value;
-      const r = await fetch(`${this._apiUrl}/api/data/${encodeURIComponent(key)}${prov ? '?provider=' + prov : ''}`);
+      const r = await fetch(`${this._apiUrl}/api/data/${oasisPathSegment(key)}${prov ? '?provider=' + encodeURIComponent(prov) : ''}`);
       const data = await r.json();
       if (!r.ok || data.isError) throw new Error(data.message || 'Load failed');
       out.innerHTML = `<div class="oasis-msg oasis-msg-success">Data loaded.</div><pre style="background:rgba(255,255,255,.04);border:1px solid rgba(0,200,255,.1);border-radius:8px;padding:12px;color:#fff;font-size:12px;overflow-x:auto;white-space:pre-wrap">${oasisEscapeHtml(JSON.stringify(data.result ?? data, null, 2))}</pre>`;

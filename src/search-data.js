@@ -42,7 +42,7 @@ class OasisSearchData {
     if (!q) return;
     btn.textContent = '…'; btn.disabled = true;
     try {
-      const url = `${this._apiUrl}/api/data/search?query=${encodeURIComponent(q)}${prov ? '&provider=' + prov : ''}`;
+      const url = `${this._apiUrl}/api/data/search?query=${encodeURIComponent(q)}${prov ? '&provider=' + encodeURIComponent(prov) : ''}`;
       const r = await fetch(url);
       const data = await r.json();
       const items = Array.isArray(data) ? data : (data.result || []);

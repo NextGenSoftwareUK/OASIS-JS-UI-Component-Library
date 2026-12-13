@@ -15,7 +15,7 @@ class OasisViewQuest {
   async _load() {
     const body = this._overlay.querySelector('#oasis-vq-body');
     try {
-      const r = await fetch(`${this._apiUrl}/api/quests/${this._questId}`);
+      const r = await fetch(`${this._apiUrl}/api/quests/${oasisPathSegment(this._questId)}`);
       const q = await r.json();
       body.innerHTML = `<h2 style="font-family:'Orbitron',sans-serif;font-size:16px;color:#fff;margin:0 0 8px">${oasisEscapeHtml(q.name||'Quest')}</h2><p style="color:#7a9bbf;font-size:13px;margin:0 0 16px">${oasisEscapeHtml(q.description||'No description.')}</p><table class="oasis-table"><tbody><tr><td style="color:#7a9bbf;width:120px">Difficulty</td><td>${oasisEscapeHtml(q.difficulty||'—')}</td></tr><tr><td style="color:#7a9bbf">Reward</td><td>${oasisEscapeHtml(q.reward||'—')}</td></tr><tr><td style="color:#7a9bbf">Status</td><td>${oasisEscapeHtml(q.status||'—')}</td></tr><tr><td style="color:#7a9bbf">Location</td><td>${oasisEscapeHtml(q.location||'—')}</td></tr></tbody></table>`;
     } catch { body.innerHTML = '<div class="oasis-msg-error">Failed to load quest.</div>'; }

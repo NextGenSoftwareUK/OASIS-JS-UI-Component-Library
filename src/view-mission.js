@@ -27,7 +27,7 @@ class OasisViewMission {
   async _load() {
     const body = this._overlay.querySelector('#oasis-vm-body');
     try {
-      const r = await fetch(`${this._apiUrl}/api/mission/${this._missionId}`);
+      const r = await fetch(`${this._apiUrl}/api/mission/${oasisPathSegment(this._missionId)}`);
       const data = await r.json();
       const m = data.result || data;
       body.innerHTML = `<div class="oasis-mission-hero"><div class="oasis-mission-icon">🎯</div><div class="oasis-mission-name">${oasisEscapeHtml(m.name||'Mission')}</div><div style="margin-top:8px"><span class="oasis-badge oasis-badge-blue">${oasisEscapeHtml(m.missionType||'Mission')}</span> <span class="oasis-badge ${oasisEscapeHtml(m.status==='active'?'oasis-badge-green':'oasis-badge-yellow')}">${oasisEscapeHtml(m.status||'—')}</span></div></div>

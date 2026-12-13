@@ -27,7 +27,7 @@ class OasisViewAchievements {
   async _load() {
     const body = this._overlay.querySelector('#oasis-vach-body');
     try {
-      const r = await fetch(`${this._apiUrl}/api/game/achievements?avatarId=${this._avatarId}`);
+      const r = await fetch(`${this._apiUrl}/api/game/achievements?avatarId=${encodeURIComponent(this._avatarId)}`);
       const data = await r.json();
       const achs = Array.isArray(data) ? data : (data.result || []);
       const icons = ['🏆','⭐','🎯','🔥','💎','🌟','🎖️','🏅'];

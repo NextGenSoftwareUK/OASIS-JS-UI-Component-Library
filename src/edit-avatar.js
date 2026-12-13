@@ -52,7 +52,7 @@ class OasisEditAvatar {
     const btn = this._overlay.querySelector('#oasis-ea-save');
     btn.textContent = 'Saving…'; btn.disabled = true;
     try {
-      const res = await fetch(`${this._apiUrl}/api/avatar/${this._avatarId}`, { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ firstName: f('#oasis-ea-first'), lastName: f('#oasis-ea-last'), username: f('#oasis-ea-user'), email: f('#oasis-ea-email'), description: f('#oasis-ea-bio'), avatarImageUrl: f('#oasis-ea-img') }) });
+      const res = await fetch(`${this._apiUrl}/api/avatar/${oasisPathSegment(this._avatarId)}`, { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ firstName: f('#oasis-ea-first'), lastName: f('#oasis-ea-last'), username: f('#oasis-ea-user'), email: f('#oasis-ea-email'), description: f('#oasis-ea-bio'), avatarImageUrl: f('#oasis-ea-img') }) });
       const data = await res.json();
       if (!res.ok || data.isError) throw new Error(data.message || 'Save failed');
       msgEl.innerHTML = '<div class="oasis-msg oasis-msg-success">Avatar updated successfully!</div>';

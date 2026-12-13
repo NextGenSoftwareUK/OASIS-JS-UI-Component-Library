@@ -32,7 +32,7 @@ class OasisManageData {
       const items = Array.isArray(data) ? data : (data.result || []);
       if (!items.length) { body.innerHTML = '<div class="oasis-cs"><div class="oasis-cs-icon">📦</div><h3>No Data</h3><p>No data entries found.</p></div>'; return; }
       body.innerHTML = `<table class="oasis-table"><thead><tr><th>Key</th><th>Provider</th><th>Encrypted</th><th>Actions</th></tr></thead><tbody>${items.map((i,idx) => `<tr><td>${oasisEscapeHtml(i.key||'—')}</td><td>${oasisEscapeHtml(i.provider||'—')}</td><td>${oasisEscapeHtml(i.isEncrypted?'✓':'—')}</td><td><span class="oasis-badge oasis-badge-blue" data-del="${oasisEscapeHtml(idx)}">Delete</span></td></tr>`).join('')}</tbody></table>`;
-      body.querySelectorAll('[data-del]').forEach(b => b.addEventListener('click', () => { if (confirm('Delete this entry?')) fetch(`${this._apiUrl}/api/data/${items[+b.dataset.del].id}`, { method: 'DELETE' }).then(() => this._load()); }));
+      body.querySelectorAll('[data-del]').forEach(b => b.addEventListener('click', () => { if (confirm('Delete this entry?')) Promise.resolve().then(() => fetch(`${this._apiUrl}/api/data/${oasisPathSegment(items[+b.dataset.del].id)}`, { method: 'DELETE' })).then(() => this._load()).catch(() => { body.innerHTML = '<div class="oasis-msg oasis-msg-error">Failed to delete the entry.</div>'; }); }));
     } catch { body.innerHTML = '<div class="oasis-msg oasis-msg-error">Failed to load data.</div>'; }
   }
   close() { if (!this._overlay) return; const el = this._overlay; this._overlay = null; el.classList.remove('is-open'); el.addEventListener('transitionend', () => el.remove(), { once: true }); if (this._onClose) this._onClose(); }

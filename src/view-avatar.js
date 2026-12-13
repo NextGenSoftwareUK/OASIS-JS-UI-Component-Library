@@ -34,7 +34,7 @@ class OasisViewAvatar {
   async _loadAvatar() {
     const body = this._overlay.querySelector('#oasis-va-body');
     try {
-      const r = await fetch(`${this._apiUrl}/api/avatar/${this._avatarId}`);
+      const r = await fetch(`${this._apiUrl}/api/avatar/${oasisPathSegment(this._avatarId)}`);
       const data = await r.json();
       const a = data.result || data;
       body.innerHTML = `

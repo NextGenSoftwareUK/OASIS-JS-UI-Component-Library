@@ -27,7 +27,7 @@ class OasisViewOasisNft {
   async _load() {
     const body = this._overlay.querySelector('#oasis-vnft-body');
     try {
-      const r = await fetch(`${this._apiUrl}/api/nft/${this._nftId}`);
+      const r = await fetch(`${this._apiUrl}/api/nft/${oasisPathSegment(this._nftId)}`);
       const data = await r.json();
       const n = data.result || data;
       body.innerHTML = `<div class="oasis-nft-hero"><div class="oasis-nft-hero-icon">🖼️</div><div class="oasis-nft-hero-name">${oasisEscapeHtml(n.name||'NFT')}</div>${n.price?`<div class="oasis-price-big">${oasisEscapeHtml(n.price)} ${oasisEscapeHtml(n.currency||'ETH')}</div>`:''}</div>

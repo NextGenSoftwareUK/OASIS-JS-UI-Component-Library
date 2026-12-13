@@ -35,8 +35,8 @@ test('the ES module entry exports every widget by name', () => {
   assert.equal(r.status, 0, r.stderr);
   const out = JSON.parse(r.stdout);
   assert.deepEqual(out.undefinedNames, []);
-  assert.equal(out.names.length, widgetFiles().length + 1);
-  for (const n of ['OasisLogin', 'OasisModal', 'OasisKarmaToast', 'OasisViewAvatar', 'oasisEscapeHtml']) assert.ok(out.names.includes(n), n);
+  assert.equal(out.names.length, widgetFiles().length + 2);
+  for (const n of ['OasisLogin', 'OasisModal', 'OasisKarmaToast', 'OasisViewAvatar', 'oasisEscapeHtml', 'oasisPathSegment']) assert.ok(out.names.includes(n), n);
   assert.equal(out.escaped, '&lt;b&gt;');
   assert.equal(out.modalContent, 'hello');
 });

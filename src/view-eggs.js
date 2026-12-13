@@ -27,7 +27,7 @@ class OasisViewEggs {
   async _load() {
     const body = this._overlay.querySelector('#oasis-ve-body');
     try {
-      const r = await fetch(`${this._apiUrl}/api/avatar/eggs/${this._eggId}`);
+      const r = await fetch(`${this._apiUrl}/api/avatar/eggs/${oasisPathSegment(this._eggId)}`);
       const data = await r.json();
       const e = data.result || data;
       body.innerHTML = `<div class="oasis-egg-hero"><div class="oasis-egg-icon">🥚</div><div class="oasis-egg-name">${oasisEscapeHtml(e.name||'Unknown Egg')}</div></div>

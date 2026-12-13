@@ -448,6 +448,10 @@ markup, so escape any API data you put in them with `oasisEscapeHtml` (also expo
 `setContent`, or feeds one of them anything other than a template or string literal (concatenation, a property, a
 call). A sink that takes integrator markup on purpose is marked with a `// oasis-trusted-html: <reason>` comment.
 
+Ids placed into request paths go through `oasisPathSegment(id)` (also in `src/escape.js`), which percent-encodes the id
+and refuses an empty id, `.`, `..` or one containing `/` or `\` once decoded, so an id from the API or a link cannot move
+the request to another route. Query values go through `encodeURIComponent`. `npm test` checks every widget request URL.
+
 ## Building
 
 The widgets ship as source: each file in `src/` is a classic script that registers its class on `window`.
