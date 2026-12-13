@@ -39,7 +39,7 @@ class OasisVerifyEmail {
       <div class="oasis-cs">
         <div class="oasis-cs-icon">📧</div>
         <h3>Verify Your Email</h3>
-        <p style="margin-bottom:20px">${this._token ? 'Verifying your email address…' : 'Enter the verification code sent to your email.'}</p>
+        <p style="margin-bottom:20px">${oasisEscapeHtml(this._token ? 'Verifying your email address…' : 'Enter the verification code sent to your email.')}</p>
       </div>
       ${this._token ? '' : `<div class="oasis-field"><label class="oasis-label">Verification Code</label><input class="oasis-input" id="oasis-ve-code" type="text" placeholder="Enter 6-digit code" /></div><button class="oasis-btn" id="oasis-ve-submit">Verify Email</button>`}
     `;
@@ -57,7 +57,7 @@ class OasisVerifyEmail {
       msgEl.innerHTML = '<div class="oasis-msg oasis-msg-success">Email verified successfully!</div>';
       if (this._onSuccess) this._onSuccess(data);
     } catch (e) {
-      msgEl.innerHTML = `<div class="oasis-msg oasis-msg-error">${e.message}</div>`;
+      msgEl.innerHTML = `<div class="oasis-msg oasis-msg-error">${oasisEscapeHtml(e.message)}</div>`;
       if (btn) { btn.textContent = 'Verify Email'; btn.disabled = false; }
     }
   }

@@ -26,9 +26,9 @@ class OasisPurchaseOasisNft {
     this._overlay.querySelector('#oasis-pnft-confirm').addEventListener('click', () => this._doPurchase());
   }
   _buildBody() {
-    return `<div class="oasis-nft-preview"><div class="oasis-nft-icon">🖼️</div><div class="oasis-nft-preview-name">${this._nftName}</div></div>
+    return `<div class="oasis-nft-preview"><div class="oasis-nft-icon">🖼️</div><div class="oasis-nft-preview-name">${oasisEscapeHtml(this._nftName)}</div></div>
     <div id="oasis-pnft-msg"></div>
-    <div class="oasis-info-block"><div class="oasis-info-label">Price</div><div class="oasis-price-big">${this._price} ${this._currency}</div></div>
+    <div class="oasis-info-block"><div class="oasis-info-label">Price</div><div class="oasis-price-big">${oasisEscapeHtml(this._price)} ${oasisEscapeHtml(this._currency)}</div></div>
     <div class="oasis-field"><label class="oasis-label">Pay with</label><select class="oasis-select" id="oasis-pnft-wallet"><option value="metamask">MetaMask</option><option value="walletconnect">WalletConnect</option><option value="seeds">SEEDS Token</option></select></div>
     <hr class="oasis-divider" />
     <p style="color:#7a9bbf;font-size:12px;margin:0 0 16px">By confirming, you agree to the OASIS NFT Terms of Service. Transaction fees may apply.</p>
@@ -45,7 +45,7 @@ class OasisPurchaseOasisNft {
       msgEl.innerHTML = '<div class="oasis-msg oasis-msg-success">Purchase successful! NFT transferred to your wallet.</div>';
       if (this._onSuccess) this._onSuccess(data);
       btn.textContent = 'Purchased!';
-    } catch (e) { msgEl.innerHTML = `<div class="oasis-msg oasis-msg-error">${e.message}</div>`; btn.textContent = 'Confirm Purchase'; btn.disabled = false; }
+    } catch (e) { msgEl.innerHTML = `<div class="oasis-msg oasis-msg-error">${oasisEscapeHtml(e.message)}</div>`; btn.textContent = 'Confirm Purchase'; btn.disabled = false; }
   }
   close() { if (!this._overlay) return; const el = this._overlay; this._overlay = null; el.classList.remove('is-open'); el.addEventListener('transitionend', () => el.remove(), { once: true }); if (this._onClose) this._onClose(); }
   _render(c) { c.innerHTML = `<div class="oasis-popup-body">${this._buildBody()}</div>`; }

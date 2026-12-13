@@ -54,15 +54,15 @@
           </div>
           <div class="oasis-seeds-grid">
             ${this._seeds.map(s => `
-              <div class="oasis-seed-card${s.planted ? ' planted' : ''}" data-id="${s.id}">
-                <div class="oasis-seed-rarity" style="color:${RARITY_COLORS[s.rarity]};border-color:${RARITY_COLORS[s.rarity]}44">${s.rarity}</div>
-                <div class="oasis-seed-icon">${ICONS[s.type] || '🌱'}</div>
-                <div class="oasis-seed-name">${s.name}</div>
-                <div class="oasis-seed-type">${s.type}</div>
-                <div class="oasis-seed-karma">+${s.karma} Karma</div>
+              <div class="oasis-seed-card${oasisEscapeHtml(s.planted ? ' planted' : '')}" data-id="${oasisEscapeHtml(s.id)}">
+                <div class="oasis-seed-rarity" style="color:${oasisEscapeHtml(RARITY_COLORS[s.rarity])};border-color:${oasisEscapeHtml(RARITY_COLORS[s.rarity])}44">${oasisEscapeHtml(s.rarity)}</div>
+                <div class="oasis-seed-icon">${oasisEscapeHtml(ICONS[s.type] || '🌱')}</div>
+                <div class="oasis-seed-name">${oasisEscapeHtml(s.name)}</div>
+                <div class="oasis-seed-type">${oasisEscapeHtml(s.type)}</div>
+                <div class="oasis-seed-karma">+${oasisEscapeHtml(s.karma)} Karma</div>
                 ${s.planted
                   ? '<div class="oasis-seed-planted">🌿 Growing…</div>'
-                  : `<button class="oasis-seed-btn" data-plant="${s.id}">Plant Seed</button>`}
+                  : `<button class="oasis-seed-btn" data-plant="${oasisEscapeHtml(s.id)}">Plant Seed</button>`}
               </div>`).join('')}
           </div>
         </div>`;

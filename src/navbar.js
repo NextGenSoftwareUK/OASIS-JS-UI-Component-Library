@@ -53,16 +53,16 @@
       this._container.innerHTML = `
         <nav class="oasis-nav">
           <a class="oasis-nav-brand" href="#">
-            <span class="oasis-nav-brand-icon">${this._brandIcon}</span>
-            <span>${this._brand}</span>
+            <span class="oasis-nav-brand-icon">${oasisEscapeHtml(this._brandIcon)}</span>
+            <span>${oasisEscapeHtml(this._brand)}</span>
           </a>
-          <button class="oasis-nav-toggle${this._open ? ' open' : ''}" id="oasis-nav-toggle" aria-label="Menu">
+          <button class="oasis-nav-toggle${oasisEscapeHtml(this._open ? ' open' : '')}" id="oasis-nav-toggle" aria-label="Menu">
             <span></span><span></span><span></span>
           </button>
-          <ul class="oasis-nav-links${this._open ? ' open' : ''}">
-            ${this._links.map(l => `<li><a href="${l.href || '#'}">${l.label}</a></li>`).join('')}
+          <ul class="oasis-nav-links${oasisEscapeHtml(this._open ? ' open' : '')}">
+            ${this._links.map(l => `<li><a href="${oasisEscapeHtml(l.href || '#')}">${oasisEscapeHtml(l.label)}</a></li>`).join('')}
           </ul>
-          ${this._onLogin ? `<div class="oasis-nav-right"><button class="oasis-nav-login" id="oasis-nav-login">${this._loginLabel}</button></div>` : ''}
+          ${this._onLogin ? `<div class="oasis-nav-right"><button class="oasis-nav-login" id="oasis-nav-login">${oasisEscapeHtml(this._loginLabel)}</button></div>` : ''}
         </nav>`;
       document.getElementById('oasis-nav-toggle')?.addEventListener('click', () => {
         this._open = !this._open; this._render();

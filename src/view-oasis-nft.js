@@ -30,11 +30,11 @@ class OasisViewOasisNft {
       const r = await fetch(`${this._apiUrl}/api/nft/${this._nftId}`);
       const data = await r.json();
       const n = data.result || data;
-      body.innerHTML = `<div class="oasis-nft-hero"><div class="oasis-nft-hero-icon">🖼️</div><div class="oasis-nft-hero-name">${n.name||'NFT'}</div>${n.price?`<div class="oasis-price-big">${n.price} ${n.currency||'ETH'}</div>`:''}</div>
-      <div class="oasis-info-block"><div class="oasis-info-label">Collection</div><div class="oasis-info-value">${n.collection||'—'}</div></div>
-      <div class="oasis-info-block"><div class="oasis-info-label">Creator</div><div class="oasis-info-value">${n.creator||'—'}</div></div>
-      <div class="oasis-info-block"><div class="oasis-info-label">Blockchain</div><div class="oasis-info-value"><span class="oasis-badge oasis-badge-blue">${n.chain||'ETH'}</span></div></div>
-      <div class="oasis-info-block"><div class="oasis-info-label">Description</div><div class="oasis-info-value">${n.description||'No description.'}</div></div>
+      body.innerHTML = `<div class="oasis-nft-hero"><div class="oasis-nft-hero-icon">🖼️</div><div class="oasis-nft-hero-name">${oasisEscapeHtml(n.name||'NFT')}</div>${n.price?`<div class="oasis-price-big">${oasisEscapeHtml(n.price)} ${oasisEscapeHtml(n.currency||'ETH')}</div>`:''}</div>
+      <div class="oasis-info-block"><div class="oasis-info-label">Collection</div><div class="oasis-info-value">${oasisEscapeHtml(n.collection||'—')}</div></div>
+      <div class="oasis-info-block"><div class="oasis-info-label">Creator</div><div class="oasis-info-value">${oasisEscapeHtml(n.creator||'—')}</div></div>
+      <div class="oasis-info-block"><div class="oasis-info-label">Blockchain</div><div class="oasis-info-value"><span class="oasis-badge oasis-badge-blue">${oasisEscapeHtml(n.chain||'ETH')}</span></div></div>
+      <div class="oasis-info-block"><div class="oasis-info-label">Description</div><div class="oasis-info-value">${oasisEscapeHtml(n.description||'No description.')}</div></div>
       ${n.isListed ? `<button class="oasis-btn" id="oasis-vnft-buy">Purchase NFT</button>` : ''}`;
       if (n.isListed) this._overlay.querySelector('#oasis-vnft-buy').addEventListener('click', () => { if (this._onBuy) this._onBuy(n); this.close(); });
     } catch { body.innerHTML = '<div class="oasis-msg-error">Failed to load NFT.</div>'; }

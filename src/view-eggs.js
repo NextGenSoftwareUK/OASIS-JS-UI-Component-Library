@@ -30,11 +30,11 @@ class OasisViewEggs {
       const r = await fetch(`${this._apiUrl}/api/avatar/eggs/${this._eggId}`);
       const data = await r.json();
       const e = data.result || data;
-      body.innerHTML = `<div class="oasis-egg-hero"><div class="oasis-egg-icon">🥚</div><div class="oasis-egg-name">${e.name||'Unknown Egg'}</div></div>
-      <div class="oasis-info-block"><div class="oasis-info-label">Type</div><div class="oasis-info-value"><span class="oasis-badge oasis-badge-blue">${e.eggType||'Unknown'}</span></div></div>
-      <div class="oasis-info-block"><div class="oasis-info-label">Status</div><div class="oasis-info-value"><span class="oasis-badge ${e.isHatched?'oasis-badge-green':'oasis-badge-yellow'}">${e.isHatched?'Hatched':'Incubating'}</span></div></div>
-      <div class="oasis-info-block"><div class="oasis-info-label">Description</div><div class="oasis-info-value">${e.description||'No description.'}</div></div>
-      <div class="oasis-info-block"><div class="oasis-info-label">Hatched Date</div><div class="oasis-info-value">${e.hatchedDate?new Date(e.hatchedDate).toLocaleDateString():'Not yet hatched'}</div></div>`;
+      body.innerHTML = `<div class="oasis-egg-hero"><div class="oasis-egg-icon">🥚</div><div class="oasis-egg-name">${oasisEscapeHtml(e.name||'Unknown Egg')}</div></div>
+      <div class="oasis-info-block"><div class="oasis-info-label">Type</div><div class="oasis-info-value"><span class="oasis-badge oasis-badge-blue">${oasisEscapeHtml(e.eggType||'Unknown')}</span></div></div>
+      <div class="oasis-info-block"><div class="oasis-info-label">Status</div><div class="oasis-info-value"><span class="oasis-badge ${oasisEscapeHtml(e.isHatched?'oasis-badge-green':'oasis-badge-yellow')}">${oasisEscapeHtml(e.isHatched?'Hatched':'Incubating')}</span></div></div>
+      <div class="oasis-info-block"><div class="oasis-info-label">Description</div><div class="oasis-info-value">${oasisEscapeHtml(e.description||'No description.')}</div></div>
+      <div class="oasis-info-block"><div class="oasis-info-label">Hatched Date</div><div class="oasis-info-value">${oasisEscapeHtml(e.hatchedDate?new Date(e.hatchedDate).toLocaleDateString():'Not yet hatched')}</div></div>`;
     } catch { body.innerHTML = '<div class="oasis-msg-error">Failed to load egg.</div>'; }
   }
   close() { if (!this._overlay) return; const el = this._overlay; this._overlay = null; el.classList.remove('is-open'); el.addEventListener('transitionend', () => el.remove(), { once: true }); if (this._onClose) this._onClose(); }

@@ -19,7 +19,7 @@ class OasisSearchSeeds {
     try {
       const r = await fetch(`${this._apiUrl}/api/seeds/search?q=${encodeURIComponent(q)}`);
       const data = await r.json(); const items = Array.isArray(data) ? data : (data.result || []);
-      res.innerHTML = items.length ? `<table class="oasis-table"><thead><tr><th>Account</th><th>Balance</th><th>Reputation</th></tr></thead><tbody>${items.map(a=>`<tr><td>${a.account||'—'}</td><td>${a.balance||'0'}</td><td>${a.reputation||'—'}</td></tr>`).join('')}</tbody></table>` : '<div class="oasis-cs"><p>No accounts found.</p></div>';
+      res.innerHTML = items.length ? `<table class="oasis-table"><thead><tr><th>Account</th><th>Balance</th><th>Reputation</th></tr></thead><tbody>${items.map(a=>`<tr><td>${oasisEscapeHtml(a.account||'—')}</td><td>${oasisEscapeHtml(a.balance||'0')}</td><td>${oasisEscapeHtml(a.reputation||'—')}</td></tr>`).join('')}</tbody></table>` : '<div class="oasis-cs"><p>No accounts found.</p></div>';
     } catch { res.innerHTML = '<div class="oasis-msg-error">Search failed.</div>'; }
   }
   close() { if (!this._overlay) return; const el = this._overlay; this._overlay = null; el.classList.remove('is-open'); el.addEventListener('transitionend', () => el.remove(), { once: true }); if (this._onClose) this._onClose(); }

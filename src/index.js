@@ -1,6 +1,9 @@
 // @oasisomniverse/js — OASIS Omniverse vanilla JS widgets
 // Import this file to register all widgets on window.*
 
+// Shared HTML escape helper: must load before every widget.
+import './escape.js';
+
 // ── Auth ─────────────────────────────────────────────────────────────────────
 import './forgot-password.js';
 import './login.js';

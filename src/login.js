@@ -131,7 +131,7 @@ class OasisLogin {
       if (this._onSuccess) this._onSuccess(data);
       setTimeout(() => this.close(), 1200);
     } catch (e) {
-      msgEl.innerHTML = `<div class="oasis-msg oasis-msg-error">${e.message}</div>`;
+      msgEl.innerHTML = `<div class="oasis-msg oasis-msg-error">${oasisEscapeHtml(e.message)}</div>`;
       btn.textContent = 'Beam In'; btn.disabled = false;
     }
   }

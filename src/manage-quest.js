@@ -19,7 +19,7 @@ class OasisManageQuest {
       const data = await r.json();
       const quests = Array.isArray(data) ? data : (data.result || []);
       if (!quests.length) { body.innerHTML = '<div class="oasis-cs"><div class="oasis-cs-icon">🗡️</div><h3>No Quests</h3><p>No quests created yet.</p></div>'; return; }
-      body.innerHTML = `<table class="oasis-table"><thead><tr><th>Quest</th><th>Difficulty</th><th>Status</th></tr></thead><tbody>${quests.map(q=>`<tr><td>${q.name||'—'}</td><td><span class="oasis-badge oasis-badge-blue">${q.difficulty||'Normal'}</span></td><td><span class="oasis-badge ${q.active?'oasis-badge-green':'oasis-badge-yellow'}">${q.active?'Active':'Draft'}</span></td></tr>`).join('')}</tbody></table>`;
+      body.innerHTML = `<table class="oasis-table"><thead><tr><th>Quest</th><th>Difficulty</th><th>Status</th></tr></thead><tbody>${quests.map(q=>`<tr><td>${oasisEscapeHtml(q.name||'—')}</td><td><span class="oasis-badge oasis-badge-blue">${oasisEscapeHtml(q.difficulty||'Normal')}</span></td><td><span class="oasis-badge ${oasisEscapeHtml(q.active?'oasis-badge-green':'oasis-badge-yellow')}">${oasisEscapeHtml(q.active?'Active':'Draft')}</span></td></tr>`).join('')}</tbody></table>`;
     } catch { body.innerHTML = '<div class="oasis-msg-error">Failed to load quests.</div>'; }
   }
   close() { if (!this._overlay) return; const el = this._overlay; this._overlay = null; el.classList.remove('is-open'); el.addEventListener('transitionend', () => el.remove(), { once: true }); if (this._onClose) this._onClose(); }

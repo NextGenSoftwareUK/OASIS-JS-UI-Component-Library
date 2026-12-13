@@ -53,17 +53,17 @@
           </div>
           <div class="oasis-eggs-grid">
             ${this._eggs.map(e => `
-              <div class="oasis-egg-card${e.hatched ? ' hatched' : ''}" data-id="${e.id}">
-                <div class="oasis-egg-rarity" style="color:${RARITY_COLORS[e.rarity]};border-color:${RARITY_COLORS[e.rarity]}44">${e.rarity}</div>
-                <div class="oasis-egg-icon">${e.hatched ? '🐣' : '🥚'}</div>
-                <div class="oasis-egg-name">${e.name}</div>
+              <div class="oasis-egg-card${oasisEscapeHtml(e.hatched ? ' hatched' : '')}" data-id="${oasisEscapeHtml(e.id)}">
+                <div class="oasis-egg-rarity" style="color:${oasisEscapeHtml(RARITY_COLORS[e.rarity])};border-color:${oasisEscapeHtml(RARITY_COLORS[e.rarity])}44">${oasisEscapeHtml(e.rarity)}</div>
+                <div class="oasis-egg-icon">${oasisEscapeHtml(e.hatched ? '🐣' : '🥚')}</div>
+                <div class="oasis-egg-name">${oasisEscapeHtml(e.name)}</div>
                 ${e.hatched
-                  ? `<div class="oasis-egg-reward">✨ ${e.reward}</div>`
+                  ? `<div class="oasis-egg-reward">✨ ${oasisEscapeHtml(e.reward)}</div>`
                   : `<div class="oasis-egg-progress-wrap">
-                      <div class="oasis-egg-progress-bar"><div class="oasis-egg-progress-fill" style="width:${e.hatchProgress}%"></div></div>
-                      <div class="oasis-egg-pct">${e.hatchProgress}%</div>
+                      <div class="oasis-egg-progress-bar"><div class="oasis-egg-progress-fill" style="width:${oasisEscapeHtml(e.hatchProgress)}%"></div></div>
+                      <div class="oasis-egg-pct">${oasisEscapeHtml(e.hatchProgress)}%</div>
                     </div>
-                    <button class="oasis-egg-btn" data-incubate="${e.id}">Incubate</button>`}
+                    <button class="oasis-egg-btn" data-incubate="${oasisEscapeHtml(e.id)}">Incubate</button>`}
               </div>`).join('')}
           </div>
         </div>`;

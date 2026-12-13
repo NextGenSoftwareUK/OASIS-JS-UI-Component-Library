@@ -53,7 +53,7 @@ class OasisForgotPassword {
       msgEl.innerHTML = '<div class="oasis-msg oasis-msg-success">Reset link sent! Check your inbox.</div>';
       btn.textContent = 'Sent'; btn.disabled = true;
     } catch (e) {
-      msgEl.innerHTML = `<div class="oasis-msg oasis-msg-error">${e.message}</div>`;
+      msgEl.innerHTML = `<div class="oasis-msg oasis-msg-error">${oasisEscapeHtml(e.message)}</div>`;
       btn.textContent = 'Send Reset Link'; btn.disabled = false;
     }
   }

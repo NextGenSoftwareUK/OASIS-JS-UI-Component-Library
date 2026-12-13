@@ -37,7 +37,7 @@ class OasisSearchEggs {
       const data = await r.json();
       const eggs = Array.isArray(data) ? data : (data.result || []);
       if (!eggs.length) res.innerHTML = '<p style="color:#7a9bbf;font-size:13px;text-align:center;margin:24px 0">No eggs found.</p>';
-      else res.innerHTML = `<table class="oasis-table"><thead><tr><th>Name</th><th>Type</th><th>Status</th><th></th></tr></thead><tbody>${eggs.map((e,i)=>`<tr><td>${e.name||'Egg'}</td><td><span class="oasis-badge oasis-badge-blue">${e.eggType||'Unknown'}</span></td><td><span class="oasis-badge ${e.isHatched?'oasis-badge-green':'oasis-badge-yellow'}">${e.isHatched?'Hatched':'Incubating'}</span></td><td><button class="oasis-badge oasis-badge-blue" data-i="${i}">Select</button></td></tr>`).join('')}</tbody></table>`;
+      else res.innerHTML = `<table class="oasis-table"><thead><tr><th>Name</th><th>Type</th><th>Status</th><th></th></tr></thead><tbody>${eggs.map((e,i)=>`<tr><td>${oasisEscapeHtml(e.name||'Egg')}</td><td><span class="oasis-badge oasis-badge-blue">${oasisEscapeHtml(e.eggType||'Unknown')}</span></td><td><span class="oasis-badge ${oasisEscapeHtml(e.isHatched?'oasis-badge-green':'oasis-badge-yellow')}">${oasisEscapeHtml(e.isHatched?'Hatched':'Incubating')}</span></td><td><button class="oasis-badge oasis-badge-blue" data-i="${oasisEscapeHtml(i)}">Select</button></td></tr>`).join('')}</tbody></table>`;
       res.querySelectorAll('[data-i]').forEach(b=>b.addEventListener('click',()=>{if(this._onSelect)this._onSelect(eggs[+b.dataset.i]);this.close();}));
     } catch { res.innerHTML = '<p style="color:#ff6b6b;font-size:13px;text-align:center;margin:24px 0">Search failed.</p>'; }
     btn.textContent = 'Search'; btn.disabled = false;

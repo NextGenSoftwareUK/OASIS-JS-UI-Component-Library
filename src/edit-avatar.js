@@ -59,7 +59,7 @@ class OasisEditAvatar {
       if (this._onSave) this._onSave(data);
       btn.textContent = 'Saved';
     } catch (e) {
-      msgEl.innerHTML = `<div class="oasis-msg oasis-msg-error">${e.message}</div>`;
+      msgEl.innerHTML = `<div class="oasis-msg oasis-msg-error">${oasisEscapeHtml(e.message)}</div>`;
       btn.textContent = 'Save Changes'; btn.disabled = false;
     }
   }

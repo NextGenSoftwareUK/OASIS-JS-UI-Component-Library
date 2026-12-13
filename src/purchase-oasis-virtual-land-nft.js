@@ -26,9 +26,9 @@ class OasisPurchaseOasisVirtualLandNft {
     this._overlay.querySelector('#oasis-pvl-confirm').addEventListener('click', () => this._doPurchase());
   }
   _buildBody() {
-    return `<div class="oasis-land-preview"><div class="oasis-land-icon">🌍</div><div class="oasis-land-name">${this._landName}</div><div style="color:#7a9bbf;font-size:12px;margin-top:4px">Our World Virtual Land Parcel</div></div>
+    return `<div class="oasis-land-preview"><div class="oasis-land-icon">🌍</div><div class="oasis-land-name">${oasisEscapeHtml(this._landName)}</div><div style="color:#7a9bbf;font-size:12px;margin-top:4px">Our World Virtual Land Parcel</div></div>
     <div id="oasis-pvl-msg"></div>
-    <div class="oasis-info-block"><div class="oasis-info-label">Price</div><div class="oasis-price-big">${this._price} ${this._currency}</div></div>
+    <div class="oasis-info-block"><div class="oasis-info-label">Price</div><div class="oasis-price-big">${oasisEscapeHtml(this._price)} ${oasisEscapeHtml(this._currency)}</div></div>
     <div class="oasis-field"><label class="oasis-label">Pay with</label><select class="oasis-select" id="oasis-pvl-wallet"><option value="metamask">MetaMask (ETH)</option><option value="solana">Solana Wallet</option><option value="seeds">SEEDS Token</option></select></div>
     <hr class="oasis-divider" />
     <p style="color:#7a9bbf;font-size:12px;margin:0 0 16px">Virtual land NFTs grant you ownership of a parcel in Our World. Transaction fees apply.</p>
@@ -45,7 +45,7 @@ class OasisPurchaseOasisVirtualLandNft {
       msgEl.innerHTML = '<div class="oasis-msg oasis-msg-success">Land NFT purchased! Welcome to Our World.</div>';
       if (this._onSuccess) this._onSuccess(data);
       btn.textContent = 'Purchased!';
-    } catch (e) { msgEl.innerHTML = `<div class="oasis-msg oasis-msg-error">${e.message}</div>`; btn.textContent = 'Purchase Land NFT'; btn.disabled = false; }
+    } catch (e) { msgEl.innerHTML = `<div class="oasis-msg oasis-msg-error">${oasisEscapeHtml(e.message)}</div>`; btn.textContent = 'Purchase Land NFT'; btn.disabled = false; }
   }
   close() { if (!this._overlay) return; const el = this._overlay; this._overlay = null; el.classList.remove('is-open'); el.addEventListener('transitionend', () => el.remove(), { once: true }); if (this._onClose) this._onClose(); }
   _render(c) { c.innerHTML = `<div class="oasis-popup-body">${this._buildBody()}</div>`; }

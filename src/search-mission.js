@@ -38,7 +38,7 @@ class OasisSearchMission {
       const data = await r.json();
       const ms = Array.isArray(data) ? data : (data.result || []);
       if (!ms.length) res.innerHTML = '<p style="color:#7a9bbf;font-size:13px;text-align:center;margin:24px 0">No missions found.</p>';
-      else res.innerHTML = `<table class="oasis-table"><thead><tr><th>Mission</th><th>Type</th><th>Karma</th><th></th></tr></thead><tbody>${ms.map((m,i)=>`<tr><td>${m.name||'—'}</td><td><span class="oasis-badge oasis-badge-blue">${m.missionType||'—'}</span></td><td>+${m.karmaReward??0} ⚡</td><td><button class="oasis-badge oasis-badge-green" data-i="${i}">Select</button></td></tr>`).join('')}</tbody></table>`;
+      else res.innerHTML = `<table class="oasis-table"><thead><tr><th>Mission</th><th>Type</th><th>Karma</th><th></th></tr></thead><tbody>${ms.map((m,i)=>`<tr><td>${oasisEscapeHtml(m.name||'—')}</td><td><span class="oasis-badge oasis-badge-blue">${oasisEscapeHtml(m.missionType||'—')}</span></td><td>+${oasisEscapeHtml(m.karmaReward??0)} ⚡</td><td><button class="oasis-badge oasis-badge-green" data-i="${oasisEscapeHtml(i)}">Select</button></td></tr>`).join('')}</tbody></table>`;
       res.querySelectorAll('[data-i]').forEach(b=>b.addEventListener('click',()=>{if(this._onSelect)this._onSelect(ms[+b.dataset.i]);this.close();}));
     } catch { res.innerHTML = '<p style="color:#ff6b6b;font-size:13px;text-align:center;margin:24px 0">Search failed.</p>'; }
     btn.textContent = 'Search'; btn.disabled = false;

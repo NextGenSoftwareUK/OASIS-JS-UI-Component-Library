@@ -22,8 +22,8 @@
       this._container.innerHTML = `
         <div class="oasis-cs-shell">
           <div class="oasis-cs-icon">🚀</div>
-          <h2 class="oasis-cs-title">${title}</h2>
-          <p class="oasis-cs-body">${message}</p>
+          <h2 class="oasis-cs-title">${oasisEscapeHtml(title)}</h2>
+          <p class="oasis-cs-body">${oasisEscapeHtml(message)}</p>
           <div class="oasis-cs-badge">Coming Soon</div>
         </div>`;
     }

@@ -55,7 +55,7 @@ class OasisResetPassword {
       msgEl.innerHTML = '<div class="oasis-msg oasis-msg-success">Password updated! You can now log in.</div>';
       if (this._onSuccess) this._onSuccess();
     } catch (e) {
-      msgEl.innerHTML = `<div class="oasis-msg oasis-msg-error">${e.message}</div>`;
+      msgEl.innerHTML = `<div class="oasis-msg oasis-msg-error">${oasisEscapeHtml(e.message)}</div>`;
       btn.textContent = 'Set New Password'; btn.disabled = false;
     }
   }

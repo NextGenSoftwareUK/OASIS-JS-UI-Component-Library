@@ -44,9 +44,9 @@ class OasisLoadData {
       const r = await fetch(`${this._apiUrl}/api/data/${encodeURIComponent(key)}${prov ? '?provider=' + prov : ''}`);
       const data = await r.json();
       if (!r.ok || data.isError) throw new Error(data.message || 'Load failed');
-      out.innerHTML = `<div class="oasis-msg oasis-msg-success">Data loaded.</div><pre style="background:rgba(255,255,255,.04);border:1px solid rgba(0,200,255,.1);border-radius:8px;padding:12px;color:#fff;font-size:12px;overflow-x:auto;white-space:pre-wrap">${JSON.stringify(data.result ?? data, null, 2)}</pre>`;
+      out.innerHTML = `<div class="oasis-msg oasis-msg-success">Data loaded.</div><pre style="background:rgba(255,255,255,.04);border:1px solid rgba(0,200,255,.1);border-radius:8px;padding:12px;color:#fff;font-size:12px;overflow-x:auto;white-space:pre-wrap">${oasisEscapeHtml(JSON.stringify(data.result ?? data, null, 2))}</pre>`;
       if (this._onLoad) this._onLoad(data.result ?? data);
-    } catch (e) { msgEl.innerHTML = `<div class="oasis-msg oasis-msg-error">${e.message}</div>`; }
+    } catch (e) { msgEl.innerHTML = `<div class="oasis-msg oasis-msg-error">${oasisEscapeHtml(e.message)}</div>`; }
     btn.textContent = 'Load Data'; btn.disabled = false;
   }
   close() { if (!this._overlay) return; const el = this._overlay; this._overlay = null; el.classList.remove('is-open'); el.addEventListener('transitionend', () => el.remove(), { once: true }); if (this._onClose) this._onClose(); }

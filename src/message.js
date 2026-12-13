@@ -17,7 +17,7 @@ class OasisMessage {
     if (this._overlay) return;
     this._overlay = document.createElement('div');
     this._overlay.className = 'oasis-popup-overlay';
-    this._overlay.innerHTML = `<div class="oasis-popup-modal"><div class="oasis-popup-header"><span class="oasis-popup-title">Message: ${this._recipientName}</span><button class="oasis-popup-close">×</button></div><div class="oasis-popup-body">${this._buildBody()}</div></div>`;
+    this._overlay.innerHTML = `<div class="oasis-popup-modal"><div class="oasis-popup-header"><span class="oasis-popup-title">Message: ${oasisEscapeHtml(this._recipientName)}</span><button class="oasis-popup-close">×</button></div><div class="oasis-popup-body">${this._buildBody()}</div></div>`;
     this._overlay.querySelector('.oasis-popup-close').addEventListener('click', () => this.close());
     this._overlay.addEventListener('click', e => { if (e.target === this._overlay) this.close(); });
     document.body.appendChild(this._overlay);
@@ -27,7 +27,7 @@ class OasisMessage {
   _buildBody() {
     return `<div id="oasis-msg-err"></div>
     <div class="oasis-chat-area" id="oasis-chat-area">
-      <div style="color:#7a9bbf;font-size:12px;text-align:center;padding:8px">Start of your conversation with ${this._recipientName}</div>
+      <div style="color:#7a9bbf;font-size:12px;text-align:center;padding:8px">Start of your conversation with ${oasisEscapeHtml(this._recipientName)}</div>
     </div>
     <div class="oasis-chat-input-row">
       <input class="oasis-input" id="oasis-msg-input" type="text" placeholder="Type a message…" />
@@ -41,7 +41,7 @@ class OasisMessage {
       const text = input.value.trim();
       if (!text) return;
       const bubble = document.createElement('div');
-      bubble.innerHTML = `<div class="oasis-chat-bubble mine">${text}<div class="oasis-chat-meta">${new Date().toLocaleTimeString()}</div></div>`;
+      bubble.innerHTML = `<div class="oasis-chat-bubble mine">${oasisEscapeHtml(text)}<div class="oasis-chat-meta">${oasisEscapeHtml(new Date().toLocaleTimeString())}</div></div>`;
       area.appendChild(bubble);
       area.scrollTop = area.scrollHeight;
       input.value = '';

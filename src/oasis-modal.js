@@ -19,11 +19,11 @@ class OasisModal {
     el.className = 'oasis-modal-backdrop';
     el.innerHTML = `
       <div class="oasis-modal-box" role="dialog" aria-modal="true">
-        <div class="oasis-modal-header" style="border-bottom-color:${this._accent}33">
-          <span class="oasis-modal-title" style="color:${this._accent}">${this._title}</span>
+        <div class="oasis-modal-header" style="border-bottom-color:${oasisEscapeHtml(this._accent)}33">
+          <span class="oasis-modal-title" style="color:${oasisEscapeHtml(this._accent)}">${oasisEscapeHtml(this._title)}</span>
           <button class="oasis-modal-close" aria-label="Close">&#x2715;</button>
         </div>
-        <div class="oasis-modal-body">${this._content}</div>
+        <div class="oasis-modal-body">${oasisEscapeHtml(this._content)}</div>
       </div>
     `;
     el.querySelector('.oasis-modal-close').addEventListener('click', () => this.close());
@@ -51,6 +51,7 @@ class OasisModal {
     document.head.appendChild(s);
   }
 
+  /** `html` is inserted as markup: the caller must escape any API data in it (use oasisEscapeHtml). */
   setContent(html) {
     this._el.querySelector('.oasis-modal-body').innerHTML = html;
   }

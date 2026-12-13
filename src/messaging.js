@@ -18,7 +18,7 @@ class OasisMessaging {
     const text = input.value.trim(); if (!text) return;
     const thread = this._overlay.querySelector('#oasis-msg-thread');
     if (thread.querySelector('.oasis-cs')) thread.innerHTML = '';
-    thread.insertAdjacentHTML('beforeend', `<div class="oasis-msg-bubble sent"><div class="oasis-msg-meta">You · just now</div>${text}</div>`);
+    thread.insertAdjacentHTML('beforeend', `<div class="oasis-msg-bubble sent"><div class="oasis-msg-meta">You · just now</div>${oasisEscapeHtml(text)}</div>`);
     input.value = ''; thread.scrollTop = thread.scrollHeight;
   }
   close() { if (!this._overlay) return; const el = this._overlay; this._overlay = null; el.classList.remove('is-open'); el.addEventListener('transitionend', () => el.remove(), { once: true }); if (this._onClose) this._onClose(); }

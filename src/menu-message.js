@@ -6,7 +6,7 @@ class OasisMenuMessage {
     this._overlay = document.createElement('div');
     this._overlay.className = 'oasis-popup-overlay';
     const icons = { info: 'ℹ️', warn: '⚠️', error: '❌', success: '✅' };
-    this._overlay.innerHTML = `<div class="oasis-popup-modal"><div class="oasis-popup-header"><span class="oasis-popup-title">Message</span><button class="oasis-popup-close">×</button></div><div class="oasis-popup-body"><div class="oasis-menu-msg ${this._type}">${icons[this._type]||'ℹ️'} ${this._message || 'No message provided.'}</div></div></div>`;
+    this._overlay.innerHTML = `<div class="oasis-popup-modal"><div class="oasis-popup-header"><span class="oasis-popup-title">Message</span><button class="oasis-popup-close">×</button></div><div class="oasis-popup-body"><div class="oasis-menu-msg ${oasisEscapeHtml(this._type)}">${oasisEscapeHtml(icons[this._type]||'ℹ️')} ${oasisEscapeHtml(this._message || 'No message provided.')}</div></div></div>`;
     this._overlay.querySelector('.oasis-popup-close').addEventListener('click', () => this.close());
     this._overlay.addEventListener('click', e => { if (e.target === this._overlay) this.close(); });
     document.body.appendChild(this._overlay);

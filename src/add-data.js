@@ -45,7 +45,7 @@ class OasisAddData {
       if (!res.ok || data.isError) throw new Error(data.message || 'Save failed');
       msgEl.innerHTML = '<div class="oasis-msg oasis-msg-success">Data saved successfully!</div>';
       if (this._onSave) this._onSave(data);
-    } catch (e) { msgEl.innerHTML = `<div class="oasis-msg oasis-msg-error">${e.message}</div>`; btn.textContent = 'Save Data'; btn.disabled = false; }
+    } catch (e) { msgEl.innerHTML = `<div class="oasis-msg oasis-msg-error">${oasisEscapeHtml(e.message)}</div>`; btn.textContent = 'Save Data'; btn.disabled = false; }
   }
   close() { if (!this._overlay) return; const el = this._overlay; this._overlay = null; el.classList.remove('is-open'); el.addEventListener('transitionend', () => el.remove(), { once: true }); if (this._onClose) this._onClose(); }
   _render(c) { c.innerHTML = `<div class="oasis-popup-body">${this._buildBody()}</div>`; }

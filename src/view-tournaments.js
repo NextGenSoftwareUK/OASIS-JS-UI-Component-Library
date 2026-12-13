@@ -31,7 +31,7 @@ class OasisViewTournaments {
       const data = await r.json();
       const ts = Array.isArray(data) ? data : (data.result || []);
       if (!ts.length) { body.innerHTML = '<div class="oasis-cs"><div class="oasis-cs-icon">🎮</div><h3>No Tournaments</h3><p>No tournaments are currently running.</p></div>'; return; }
-      body.innerHTML = `<table class="oasis-table"><thead><tr><th>Tournament</th><th>Players</th><th>Prize</th><th>Status</th></tr></thead><tbody>${ts.map(t=>`<tr><td>${t.name||'—'}</td><td>${t.playerCount??0}/${t.maxPlayers??'∞'}</td><td>${t.prizePool||'—'}</td><td><span class="oasis-badge ${t.status==='active'?'oasis-badge-green':t.status==='upcoming'?'oasis-badge-yellow':'oasis-badge-red'}">${t.status||'unknown'}</span></td></tr>`).join('')}</tbody></table>`;
+      body.innerHTML = `<table class="oasis-table"><thead><tr><th>Tournament</th><th>Players</th><th>Prize</th><th>Status</th></tr></thead><tbody>${ts.map(t=>`<tr><td>${oasisEscapeHtml(t.name||'—')}</td><td>${oasisEscapeHtml(t.playerCount??0)}/${oasisEscapeHtml(t.maxPlayers??'∞')}</td><td>${oasisEscapeHtml(t.prizePool||'—')}</td><td><span class="oasis-badge ${oasisEscapeHtml(t.status==='active'?'oasis-badge-green':t.status==='upcoming'?'oasis-badge-yellow':'oasis-badge-red')}">${oasisEscapeHtml(t.status||'unknown')}</span></td></tr>`).join('')}</tbody></table>`;
     } catch { body.innerHTML = '<div class="oasis-msg-error">Failed to load tournaments.</div>'; }
   }
   close() { if (!this._overlay) return; const el = this._overlay; this._overlay = null; el.classList.remove('is-open'); el.addEventListener('transitionend', () => el.remove(), { once: true }); if (this._onClose) this._onClose(); }

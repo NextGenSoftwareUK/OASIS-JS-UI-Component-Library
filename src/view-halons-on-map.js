@@ -19,7 +19,7 @@ class OasisViewHalonsOnMap {
       const data = await r.json();
       const halons = Array.isArray(data) ? data : (data.result || []);
       if (!halons.length) { body.innerHTML = '<div class="oasis-cs"><div class="oasis-cs-icon">🔮</div><h3>No Halons</h3><p>No halons placed on the map yet.</p></div>'; return; }
-      body.innerHTML = `<table class="oasis-table"><thead><tr><th>Name</th><th>Latitude</th><th>Longitude</th><th>Type</th></tr></thead><tbody>${halons.map(h=>`<tr><td>${h.name||'—'}</td><td>${h.lat||'—'}</td><td>${h.lng||'—'}</td><td>${h.type||'—'}</td></tr>`).join('')}</tbody></table>`;
+      body.innerHTML = `<table class="oasis-table"><thead><tr><th>Name</th><th>Latitude</th><th>Longitude</th><th>Type</th></tr></thead><tbody>${halons.map(h=>`<tr><td>${oasisEscapeHtml(h.name||'—')}</td><td>${oasisEscapeHtml(h.lat||'—')}</td><td>${oasisEscapeHtml(h.lng||'—')}</td><td>${oasisEscapeHtml(h.type||'—')}</td></tr>`).join('')}</tbody></table>`;
     } catch { body.innerHTML = '<div class="oasis-msg-error">Failed to load halons.</div>'; }
   }
   close() { if (!this._overlay) return; const el = this._overlay; this._overlay = null; el.classList.remove('is-open'); el.addEventListener('transitionend', () => el.remove(), { once: true }); if (this._onClose) this._onClose(); }

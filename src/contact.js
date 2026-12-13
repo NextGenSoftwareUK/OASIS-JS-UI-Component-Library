@@ -47,15 +47,15 @@
             <h2 class="oasis-contact-title">✉️ Contact Us</h2>
             <p class="oasis-contact-sub">Get in touch with the OASIS team.</p>
           </div>
-          ${this._error ? `<div class="oasis-contact-error">${this._error}</div>` : ''}
+          ${this._error ? `<div class="oasis-contact-error">${oasisEscapeHtml(this._error)}</div>` : ''}
           <div class="oasis-contact-grid2">
-            <div class="oasis-contact-field"><label class="oasis-contact-label">First Name</label><input class="oasis-contact-input" data-field="firstName" value="${f.firstName}" placeholder="John" /></div>
-            <div class="oasis-contact-field"><label class="oasis-contact-label">Last Name</label><input class="oasis-contact-input" data-field="lastName" value="${f.lastName}" placeholder="Doe" /></div>
+            <div class="oasis-contact-field"><label class="oasis-contact-label">First Name</label><input class="oasis-contact-input" data-field="firstName" value="${oasisEscapeHtml(f.firstName)}" placeholder="John" /></div>
+            <div class="oasis-contact-field"><label class="oasis-contact-label">Last Name</label><input class="oasis-contact-input" data-field="lastName" value="${oasisEscapeHtml(f.lastName)}" placeholder="Doe" /></div>
           </div>
-          <div class="oasis-contact-field"><label class="oasis-contact-label">Email</label><input class="oasis-contact-input" type="email" data-field="email" value="${f.email}" placeholder="name@example.com" /></div>
-          <div class="oasis-contact-field"><label class="oasis-contact-label">Subject</label><input class="oasis-contact-input" data-field="subject" value="${f.subject}" placeholder="How can we help?" /></div>
-          <div class="oasis-contact-field"><label class="oasis-contact-label">Message</label><textarea class="oasis-contact-textarea" data-field="message" placeholder="Your message…">${f.message}</textarea></div>
-          <button class="oasis-contact-btn" id="oasis-contact-submit" ${this._loading ? 'disabled' : ''}>${this._loading ? 'Sending…' : 'Send Message'}</button>
+          <div class="oasis-contact-field"><label class="oasis-contact-label">Email</label><input class="oasis-contact-input" type="email" data-field="email" value="${oasisEscapeHtml(f.email)}" placeholder="name@example.com" /></div>
+          <div class="oasis-contact-field"><label class="oasis-contact-label">Subject</label><input class="oasis-contact-input" data-field="subject" value="${oasisEscapeHtml(f.subject)}" placeholder="How can we help?" /></div>
+          <div class="oasis-contact-field"><label class="oasis-contact-label">Message</label><textarea class="oasis-contact-textarea" data-field="message" placeholder="Your message…">${oasisEscapeHtml(f.message)}</textarea></div>
+          <button class="oasis-contact-btn" id="oasis-contact-submit" ${oasisEscapeHtml(this._loading ? 'disabled' : '')}>${oasisEscapeHtml(this._loading ? 'Sending…' : 'Send Message')}</button>
         </div>`;
       this._container.querySelectorAll('[data-field]').forEach(el => {
         el.addEventListener('input', () => { this._fields[el.dataset.field] = el.value; });

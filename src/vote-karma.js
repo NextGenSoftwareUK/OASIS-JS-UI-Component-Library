@@ -28,9 +28,9 @@ class OasisVoteKarma {
   _buildBody() {
     const categories = [{ v: 'health', l: '❤️ Health' }, { v: 'food', l: '🌿 Food' }, { v: 'environment', l: '🌍 Env' }, { v: 'community', l: '🤝 Community' }, { v: 'education', l: '📚 Education' }, { v: 'tech', l: '💡 Tech' }, { v: 'arts', l: '🎨 Arts' }, { v: 'other', l: '✨ Other' }];
     return `<div id="oasis-vk-msg"></div>
-    ${!this._targetAvatarId ? `<div class="oasis-field"><label class="oasis-label">Avatar Username</label><input class="oasis-input" id="oasis-vk-user" type="text" placeholder="username" /></div>` : `<div style="color:#7a9bbf;font-size:13px;margin-bottom:16px">Voting karma for avatar ID: <strong style="color:#fff">${this._targetAvatarId}</strong></div>`}
+    ${!this._targetAvatarId ? `<div class="oasis-field"><label class="oasis-label">Avatar Username</label><input class="oasis-input" id="oasis-vk-user" type="text" placeholder="username" /></div>` : `<div style="color:#7a9bbf;font-size:13px;margin-bottom:16px">Voting karma for avatar ID: <strong style="color:#fff">${oasisEscapeHtml(this._targetAvatarId)}</strong></div>`}
     <div class="oasis-label" style="margin-bottom:8px">Karma Category</div>
-    <div class="oasis-karma-selector">${categories.map(c=>`<div class="oasis-karma-opt" data-val="${c.v}">${c.l}</div>`).join('')}</div>
+    <div class="oasis-karma-selector">${categories.map(c=>`<div class="oasis-karma-opt" data-val="${oasisEscapeHtml(c.v)}">${oasisEscapeHtml(c.l)}</div>`).join('')}</div>
     <div class="oasis-field"><label class="oasis-label">Amount</label><input class="oasis-input" id="oasis-vk-amt" type="number" min="1" max="100" value="10" /></div>
     <div class="oasis-field"><label class="oasis-label">Reason (optional)</label><textarea class="oasis-textarea" id="oasis-vk-reason" placeholder="Why are you awarding this karma?"></textarea></div>
     <button class="oasis-btn" id="oasis-vk-submit">Award Karma ⚡</button>`;
@@ -49,10 +49,10 @@ class OasisVoteKarma {
       const res = await fetch(`${this._apiUrl}/api/karma/vote`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ avatarId, karmaType: selected.dataset.val, karmaAmount: amount, reason }) });
       const data = await res.json();
       if (!res.ok || data.isError) throw new Error(data.message || 'Vote failed');
-      msgEl.innerHTML = `<div class="oasis-msg oasis-msg-success">+${amount} karma awarded!</div>`;
+      msgEl.innerHTML = `<div class="oasis-msg oasis-msg-success">+${oasisEscapeHtml(amount)} karma awarded!</div>`;
       if (this._onVote) this._onVote(data);
       btn.textContent = 'Submitted!';
-    } catch (e) { msgEl.innerHTML = `<div class="oasis-msg oasis-msg-error">${e.message}</div>`; btn.textContent = 'Award Karma ⚡'; btn.disabled = false; }
+    } catch (e) { msgEl.innerHTML = `<div class="oasis-msg oasis-msg-error">${oasisEscapeHtml(e.message)}</div>`; btn.textContent = 'Award Karma ⚡'; btn.disabled = false; }
   }
   close() { if (!this._overlay) return; const el = this._overlay; this._overlay = null; el.classList.remove('is-open'); el.addEventListener('transitionend', () => el.remove(), { once: true }); if (this._onClose) this._onClose(); }
   _render(c) { c.innerHTML = `<div class="oasis-popup-body">${this._buildBody()}</div>`; }

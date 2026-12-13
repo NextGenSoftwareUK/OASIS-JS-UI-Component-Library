@@ -26,7 +26,7 @@ class OasisOffChainManagement {
   _buildBody() {
     const providers = [{ name: 'MongoDB', type: 'Document DB', status: 'connected', records: 1243 }, { name: 'Neo4j', type: 'Graph DB', status: 'connected', records: 892 }, { name: 'SQLite', type: 'Relational DB', status: 'disconnected', records: 0 }, { name: 'IPFS', type: 'Distributed FS', status: 'connected', records: 56 }];
     return `<p class="oasis-section-title">Off-Chain Providers</p>
-    ${providers.map(p => `<div class="oasis-info-block" style="display:flex;align-items:center;justify-content:space-between"><div><div class="oasis-info-label">${p.name} — ${p.type}</div><div class="oasis-info-value">${p.records.toLocaleString()} records</div></div><span class="oasis-badge ${p.status === 'connected' ? 'oasis-badge-green' : 'oasis-badge-red'}">${p.status}</span></div>`).join('')}
+    ${providers.map(p => `<div class="oasis-info-block" style="display:flex;align-items:center;justify-content:space-between"><div><div class="oasis-info-label">${oasisEscapeHtml(p.name)} — ${oasisEscapeHtml(p.type)}</div><div class="oasis-info-value">${oasisEscapeHtml(p.records.toLocaleString())} records</div></div><span class="oasis-badge ${oasisEscapeHtml(p.status === 'connected' ? 'oasis-badge-green' : 'oasis-badge-red')}">${oasisEscapeHtml(p.status)}</span></div>`).join('')}
     <div style="text-align:right;margin-top:16px"><button class="oasis-btn" onclick="this.textContent='Refreshing…';setTimeout(()=>this.textContent='Refresh All',1500)">Refresh All</button></div>`;
   }
   close() { if (!this._overlay) return; const el = this._overlay; this._overlay = null; el.classList.remove('is-open'); el.addEventListener('transitionend', () => el.remove(), { once: true }); if (this._onClose) this._onClose(); }

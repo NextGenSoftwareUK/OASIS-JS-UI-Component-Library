@@ -38,7 +38,7 @@ class OasisSearchOasisNft {
       const data = await r.json();
       const nfts = Array.isArray(data) ? data : (data.result || []);
       if (!nfts.length) res.innerHTML = '<div class="oasis-cs"><div class="oasis-cs-icon">🖼️</div><p>No NFTs found.</p></div>';
-      else { res.innerHTML = `<div class="oasis-nft-grid">${nfts.map((n,i)=>`<div class="oasis-nft-card" data-i="${i}"><div class="oasis-nft-thumb">🖼️</div><div class="oasis-nft-card-name">${n.name||'NFT'}</div><div class="oasis-nft-price">${n.price||'—'} ${n.currency||'ETH'}</div></div>`).join('')}</div>`; res.querySelectorAll('[data-i]').forEach(b=>b.addEventListener('click',()=>{if(this._onSelect)this._onSelect(nfts[+b.dataset.i]);this.close();})); }
+      else { res.innerHTML = `<div class="oasis-nft-grid">${nfts.map((n,i)=>`<div class="oasis-nft-card" data-i="${oasisEscapeHtml(i)}"><div class="oasis-nft-thumb">🖼️</div><div class="oasis-nft-card-name">${oasisEscapeHtml(n.name||'NFT')}</div><div class="oasis-nft-price">${oasisEscapeHtml(n.price||'—')} ${oasisEscapeHtml(n.currency||'ETH')}</div></div>`).join('')}</div>`; res.querySelectorAll('[data-i]').forEach(b=>b.addEventListener('click',()=>{if(this._onSelect)this._onSelect(nfts[+b.dataset.i]);this.close();})); }
     } catch { res.innerHTML = '<p style="color:#ff6b6b;font-size:13px;text-align:center;margin:24px 0">Search failed.</p>'; }
     btn.textContent = 'Search'; btn.disabled = false;
   }

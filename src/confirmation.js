@@ -34,12 +34,12 @@
       }
       this._container.innerHTML = `
         <div class="oasis-conf-shell">
-          <div class="oasis-conf-icon">${icon}</div>
-          <h2 class="oasis-conf-title">${title}</h2>
-          <p class="oasis-conf-body">${message}</p>
+          <div class="oasis-conf-icon">${oasisEscapeHtml(icon)}</div>
+          <h2 class="oasis-conf-title">${oasisEscapeHtml(title)}</h2>
+          <p class="oasis-conf-body">${oasisEscapeHtml(message)}</p>
           <div class="oasis-conf-actions">
-            <button class="oasis-conf-btn oasis-conf-btn--confirm" id="oasis-conf-confirm">${confirmLabel}</button>
-            <button class="oasis-conf-btn oasis-conf-btn--cancel" id="oasis-conf-cancel">${cancelLabel}</button>
+            <button class="oasis-conf-btn oasis-conf-btn--confirm" id="oasis-conf-confirm">${oasisEscapeHtml(confirmLabel)}</button>
+            <button class="oasis-conf-btn oasis-conf-btn--cancel" id="oasis-conf-cancel">${oasisEscapeHtml(cancelLabel)}</button>
           </div>
         </div>`;
       document.getElementById('oasis-conf-confirm')?.addEventListener('click', onConfirm);

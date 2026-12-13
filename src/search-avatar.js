@@ -56,7 +56,7 @@ class OasisSearchAvatar {
       const avatars = Array.isArray(data) ? data : (data.result || []);
       if (!avatars.length) { res.innerHTML = '<p style="color:#7a9bbf;font-size:13px;text-align:center;margin:24px 0">No avatars found.</p>'; }
       else {
-        res.innerHTML = `<table class="oasis-table"><thead><tr><th>Username</th><th>Name</th><th>Karma</th><th></th></tr></thead><tbody>${avatars.map(a => `<tr><td>${a.username || '—'}</td><td>${a.firstName || ''} ${a.lastName || ''}</td><td>${a.karma ?? 0}</td><td><button class="oasis-badge oasis-badge-blue" data-id="${a.id}">Select</button></td></tr>`).join('')}</tbody></table>`;
+        res.innerHTML = `<table class="oasis-table"><thead><tr><th>Username</th><th>Name</th><th>Karma</th><th></th></tr></thead><tbody>${avatars.map(a => `<tr><td>${oasisEscapeHtml(a.username || '—')}</td><td>${oasisEscapeHtml(a.firstName || '')} ${oasisEscapeHtml(a.lastName || '')}</td><td>${oasisEscapeHtml(a.karma ?? 0)}</td><td><button class="oasis-badge oasis-badge-blue" data-id="${oasisEscapeHtml(a.id)}">Select</button></td></tr>`).join('')}</tbody></table>`;
         res.querySelectorAll('[data-id]').forEach(b => b.addEventListener('click', () => { if (this._onSelect) this._onSelect(avatars.find(a => a.id === b.dataset.id)); this.close(); }));
       }
     } catch { res.innerHTML = '<p style="color:#ff6b6b;font-size:13px;text-align:center;margin:24px 0">Search failed. Please try again.</p>'; }

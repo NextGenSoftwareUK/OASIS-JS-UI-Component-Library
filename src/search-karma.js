@@ -37,7 +37,7 @@ class OasisSearchKarma {
       const data = await r.json();
       const items = Array.isArray(data) ? data : (data.result || []);
       if (!items.length) res.innerHTML = '<p style="color:#7a9bbf;font-size:13px;text-align:center;margin:24px 0">No karma records found.</p>';
-      else res.innerHTML = `<table class="oasis-table"><thead><tr><th>Avatar</th><th>Action</th><th>⚡ Karma</th><th>Date</th></tr></thead><tbody>${items.map(i=>`<tr><td>${i.avatarUsername||'—'}</td><td>${i.karmaType||'—'}</td><td><span class="oasis-badge oasis-badge-blue">+${i.karmaAmount??0}</span></td><td>${i.date?new Date(i.date).toLocaleDateString():'—'}</td></tr>`).join('')}</tbody></table>`;
+      else res.innerHTML = `<table class="oasis-table"><thead><tr><th>Avatar</th><th>Action</th><th>⚡ Karma</th><th>Date</th></tr></thead><tbody>${items.map(i=>`<tr><td>${oasisEscapeHtml(i.avatarUsername||'—')}</td><td>${oasisEscapeHtml(i.karmaType||'—')}</td><td><span class="oasis-badge oasis-badge-blue">+${oasisEscapeHtml(i.karmaAmount??0)}</span></td><td>${oasisEscapeHtml(i.date?new Date(i.date).toLocaleDateString():'—')}</td></tr>`).join('')}</tbody></table>`;
     } catch { res.innerHTML = '<p style="color:#ff6b6b;font-size:13px;text-align:center;margin:24px 0">Search failed.</p>'; }
     btn.textContent = 'Search'; btn.disabled = false;
   }

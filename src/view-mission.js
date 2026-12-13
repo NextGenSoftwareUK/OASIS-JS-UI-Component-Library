@@ -30,11 +30,11 @@ class OasisViewMission {
       const r = await fetch(`${this._apiUrl}/api/mission/${this._missionId}`);
       const data = await r.json();
       const m = data.result || data;
-      body.innerHTML = `<div class="oasis-mission-hero"><div class="oasis-mission-icon">🎯</div><div class="oasis-mission-name">${m.name||'Mission'}</div><div style="margin-top:8px"><span class="oasis-badge oasis-badge-blue">${m.missionType||'Mission'}</span> <span class="oasis-badge ${m.status==='active'?'oasis-badge-green':'oasis-badge-yellow'}">${m.status||'—'}</span></div></div>
-      <div class="oasis-info-block"><div class="oasis-info-label">Description</div><div class="oasis-info-value">${m.description||'No description.'}</div></div>
-      <div class="oasis-info-block"><div class="oasis-info-label">Karma Reward</div><div class="oasis-info-value">+${m.karmaReward??0} ⚡</div></div>
-      <div class="oasis-info-block"><div class="oasis-info-label">Difficulty</div><div class="oasis-info-value">${m.difficulty||'—'}</div></div>
-      <div class="oasis-info-block"><div class="oasis-info-label">Deadline</div><div class="oasis-info-value">${m.endDate?new Date(m.endDate).toLocaleDateString():'No deadline'}</div></div>`;
+      body.innerHTML = `<div class="oasis-mission-hero"><div class="oasis-mission-icon">🎯</div><div class="oasis-mission-name">${oasisEscapeHtml(m.name||'Mission')}</div><div style="margin-top:8px"><span class="oasis-badge oasis-badge-blue">${oasisEscapeHtml(m.missionType||'Mission')}</span> <span class="oasis-badge ${oasisEscapeHtml(m.status==='active'?'oasis-badge-green':'oasis-badge-yellow')}">${oasisEscapeHtml(m.status||'—')}</span></div></div>
+      <div class="oasis-info-block"><div class="oasis-info-label">Description</div><div class="oasis-info-value">${oasisEscapeHtml(m.description||'No description.')}</div></div>
+      <div class="oasis-info-block"><div class="oasis-info-label">Karma Reward</div><div class="oasis-info-value">+${oasisEscapeHtml(m.karmaReward??0)} ⚡</div></div>
+      <div class="oasis-info-block"><div class="oasis-info-label">Difficulty</div><div class="oasis-info-value">${oasisEscapeHtml(m.difficulty||'—')}</div></div>
+      <div class="oasis-info-block"><div class="oasis-info-label">Deadline</div><div class="oasis-info-value">${oasisEscapeHtml(m.endDate?new Date(m.endDate).toLocaleDateString():'No deadline')}</div></div>`;
     } catch { body.innerHTML = '<div class="oasis-msg-error">Failed to load mission.</div>'; }
   }
   close() { if (!this._overlay) return; const el = this._overlay; this._overlay = null; el.classList.remove('is-open'); el.addEventListener('transitionend', () => el.remove(), { once: true }); if (this._onClose) this._onClose(); }

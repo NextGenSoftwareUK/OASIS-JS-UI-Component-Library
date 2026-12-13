@@ -40,16 +40,16 @@ class OasisViewAvatar {
       body.innerHTML = `
         <div class="oasis-avatar-hero">
           <div class="oasis-avatar-circle">👤</div>
-          <div><div class="oasis-avatar-name">${a.firstName || ''} ${a.lastName || ''}</div><div class="oasis-avatar-handle">@${a.username || 'unknown'}</div></div>
+          <div><div class="oasis-avatar-name">${oasisEscapeHtml(a.firstName || '')} ${oasisEscapeHtml(a.lastName || '')}</div><div class="oasis-avatar-handle">@${oasisEscapeHtml(a.username || 'unknown')}</div></div>
         </div>
         <div class="oasis-stat-row">
-          <div class="oasis-stat"><div class="oasis-stat-val">${a.karma ?? 0}</div><div class="oasis-stat-lbl">Karma</div></div>
-          <div class="oasis-stat"><div class="oasis-stat-val">${a.level ?? 1}</div><div class="oasis-stat-lbl">Level</div></div>
-          <div class="oasis-stat"><div class="oasis-stat-val">${a.xp ?? 0}</div><div class="oasis-stat-lbl">XP</div></div>
+          <div class="oasis-stat"><div class="oasis-stat-val">${oasisEscapeHtml(a.karma ?? 0)}</div><div class="oasis-stat-lbl">Karma</div></div>
+          <div class="oasis-stat"><div class="oasis-stat-val">${oasisEscapeHtml(a.level ?? 1)}</div><div class="oasis-stat-lbl">Level</div></div>
+          <div class="oasis-stat"><div class="oasis-stat-val">${oasisEscapeHtml(a.xp ?? 0)}</div><div class="oasis-stat-lbl">XP</div></div>
         </div>
-        <div class="oasis-info-block"><div class="oasis-info-label">Email</div><div class="oasis-info-value">${a.email || '—'}</div></div>
-        <div class="oasis-info-block"><div class="oasis-info-label">Bio</div><div class="oasis-info-value">${a.description || 'No bio set.'}</div></div>
-        <div class="oasis-info-block"><div class="oasis-info-label">Member Since</div><div class="oasis-info-value">${a.createdDate ? new Date(a.createdDate).toLocaleDateString() : '—'}</div></div>
+        <div class="oasis-info-block"><div class="oasis-info-label">Email</div><div class="oasis-info-value">${oasisEscapeHtml(a.email || '—')}</div></div>
+        <div class="oasis-info-block"><div class="oasis-info-label">Bio</div><div class="oasis-info-value">${oasisEscapeHtml(a.description || 'No bio set.')}</div></div>
+        <div class="oasis-info-block"><div class="oasis-info-label">Member Since</div><div class="oasis-info-value">${oasisEscapeHtml(a.createdDate ? new Date(a.createdDate).toLocaleDateString() : '—')}</div></div>
       `;
     } catch { body.innerHTML = '<div class="oasis-msg oasis-msg-error">Failed to load avatar profile.</div>'; }
   }

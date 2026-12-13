@@ -6,7 +6,7 @@ class OasisProviders {
     this._overlay = document.createElement('div');
     this._overlay.className = 'oasis-popup-overlay';
     const providers = [['🗄️','MongoDB','NoSQL'],['🔺','Neo4j','Graph DB'],['☁️','IPFS','Decentralised'],['🌱','Holochain','P2P'],['🔷','Ethereum','Blockchain'],['🟣','Solana','Fast chain'],['🟢','EOSIO','DPOS'],['💧','Solid','Linked Data'],['🌿','Seeds','SEEDS economy'],['📡','ActivityPub','Federation'],['🔒','ThreeFold','Web4 grid'],['💾','SQLite','Local DB']];
-    this._overlay.innerHTML = `<div class="oasis-popup-modal"><div class="oasis-popup-header"><span class="oasis-popup-title">Providers</span><button class="oasis-popup-close">×</button></div><div class="oasis-popup-body"><div class="oasis-grid">${providers.map(([i,n,s])=>`<div class="oasis-card"><div style="font-size:24px;margin-bottom:6px">${i}</div><div class="oasis-card-title">${n}</div><div class="oasis-card-sub">${s}</div></div>`).join('')}</div></div></div>`;
+    this._overlay.innerHTML = `<div class="oasis-popup-modal"><div class="oasis-popup-header"><span class="oasis-popup-title">Providers</span><button class="oasis-popup-close">×</button></div><div class="oasis-popup-body"><div class="oasis-grid">${providers.map(([i,n,s])=>`<div class="oasis-card"><div style="font-size:24px;margin-bottom:6px">${oasisEscapeHtml(i)}</div><div class="oasis-card-title">${oasisEscapeHtml(n)}</div><div class="oasis-card-sub">${oasisEscapeHtml(s)}</div></div>`).join('')}</div></div></div>`;
     this._overlay.querySelector('.oasis-popup-close').addEventListener('click', () => this.close());
     this._overlay.addEventListener('click', e => { if (e.target === this._overlay) this.close(); });
     document.body.appendChild(this._overlay);

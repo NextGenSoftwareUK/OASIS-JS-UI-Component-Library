@@ -19,7 +19,7 @@ class OasisKarmaPanel {
       const d = await r.json();
       const total = d.total || 0; const max = d.max || 1000;
       const pct = Math.min(100, Math.round((total / max) * 100));
-      body.innerHTML = `<div class="oasis-stat-row"><div class="oasis-stat"><div class="oasis-stat-val">${total}</div><div class="oasis-stat-lbl">Total Karma</div></div><div class="oasis-stat"><div class="oasis-stat-val">${d.positive||0}</div><div class="oasis-stat-lbl">Positive</div></div><div class="oasis-stat"><div class="oasis-stat-val">${d.negative||0}</div><div class="oasis-stat-lbl">Negative</div></div></div><p style="font-size:11px;color:#7a9bbf;margin:0 0 6px">Progress (${pct}%)</p><div class="oasis-bar"><div class="oasis-bar-fill" style="width:${pct}%"></div></div>`;
+      body.innerHTML = `<div class="oasis-stat-row"><div class="oasis-stat"><div class="oasis-stat-val">${oasisEscapeHtml(total)}</div><div class="oasis-stat-lbl">Total Karma</div></div><div class="oasis-stat"><div class="oasis-stat-val">${oasisEscapeHtml(d.positive||0)}</div><div class="oasis-stat-lbl">Positive</div></div><div class="oasis-stat"><div class="oasis-stat-val">${oasisEscapeHtml(d.negative||0)}</div><div class="oasis-stat-lbl">Negative</div></div></div><p style="font-size:11px;color:#7a9bbf;margin:0 0 6px">Progress (${oasisEscapeHtml(pct)}%)</p><div class="oasis-bar"><div class="oasis-bar-fill" style="width:${oasisEscapeHtml(pct)}%"></div></div>`;
     } catch { body.innerHTML = '<div class="oasis-msg-error">Failed to load karma.</div>'; }
   }
   close() { if (!this._overlay) return; const el = this._overlay; this._overlay = null; el.classList.remove('is-open'); el.addEventListener('transitionend', () => el.remove(), { once: true }); if (this._onClose) this._onClose(); }

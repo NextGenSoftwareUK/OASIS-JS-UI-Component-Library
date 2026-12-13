@@ -31,7 +31,7 @@ class OasisViewKarma {
       const data = await r.json();
       const avatars = Array.isArray(data) ? data : (data.result || []);
       if (!avatars.length) { body.innerHTML = '<div class="oasis-cs"><div class="oasis-cs-icon">⚡</div><h3>No Data</h3><p>Karma leaderboard is empty.</p></div>'; return; }
-      body.innerHTML = `<table class="oasis-table"><thead><tr><th>#</th><th>Avatar</th><th>⚡ Total Karma</th><th>Level</th></tr></thead><tbody>${avatars.map((a,i)=>`<tr><td style="color:${i<3?'#ffc800':'#7a9bbf'};font-weight:700">${i+1}</td><td>${a.username||'—'}</td><td><span class="oasis-badge oasis-badge-blue">${a.karma??0}</span></td><td>${a.level??1}</td></tr>`).join('')}</tbody></table>`;
+      body.innerHTML = `<table class="oasis-table"><thead><tr><th>#</th><th>Avatar</th><th>⚡ Total Karma</th><th>Level</th></tr></thead><tbody>${avatars.map((a,i)=>`<tr><td style="color:${oasisEscapeHtml(i<3?'#ffc800':'#7a9bbf')};font-weight:700">${oasisEscapeHtml(i+1)}</td><td>${oasisEscapeHtml(a.username||'—')}</td><td><span class="oasis-badge oasis-badge-blue">${oasisEscapeHtml(a.karma??0)}</span></td><td>${oasisEscapeHtml(a.level??1)}</td></tr>`).join('')}</tbody></table>`;
     } catch { body.innerHTML = '<div class="oasis-msg-error">Failed to load karma leaderboard.</div>'; }
   }
   close() { if (!this._overlay) return; const el = this._overlay; this._overlay = null; el.classList.remove('is-open'); el.addEventListener('transitionend', () => el.remove(), { once: true }); if (this._onClose) this._onClose(); }

@@ -50,19 +50,19 @@
       const p = this._selected;
       this._container.innerHTML = `
         <div class="oasis-pd-shell">
-          <div class="oasis-pd-trigger${this._open ? ' open' : ''}" id="oasis-pd-trigger">
-            <div class="oasis-pd-icon" style="color:${p.color}">${p.icon}</div>
+          <div class="oasis-pd-trigger${oasisEscapeHtml(this._open ? ' open' : '')}" id="oasis-pd-trigger">
+            <div class="oasis-pd-icon" style="color:${oasisEscapeHtml(p.color)}">${oasisEscapeHtml(p.icon)}</div>
             <div class="oasis-pd-label">
-              <div class="oasis-pd-name">${p.name}</div>
+              <div class="oasis-pd-name">${oasisEscapeHtml(p.name)}</div>
               <div class="oasis-pd-sub">Active Provider</div>
             </div>
-            <div class="oasis-pd-arrow${this._open ? ' open' : ''}">▼</div>
+            <div class="oasis-pd-arrow${oasisEscapeHtml(this._open ? ' open' : '')}">▼</div>
           </div>
           ${this._open ? `<div class="oasis-pd-menu" id="oasis-pd-menu">
             ${PROVIDERS.map(pr => `
-              <div class="oasis-pd-option${pr.id === p.id ? ' selected' : ''}" data-id="${pr.id}">
-                <div class="oasis-pd-opt-icon" style="color:${pr.color}">${pr.icon}</div>
-                <div class="oasis-pd-opt-name">${pr.name}</div>
+              <div class="oasis-pd-option${oasisEscapeHtml(pr.id === p.id ? ' selected' : '')}" data-id="${oasisEscapeHtml(pr.id)}">
+                <div class="oasis-pd-opt-icon" style="color:${oasisEscapeHtml(pr.color)}">${oasisEscapeHtml(pr.icon)}</div>
+                <div class="oasis-pd-opt-name">${oasisEscapeHtml(pr.name)}</div>
               </div>`).join('')}
           </div>` : ''}
         </div>`;

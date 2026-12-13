@@ -19,7 +19,7 @@ class OasisViewQuestOnMap {
       const data = await r.json();
       const quests = Array.isArray(data) ? data : (data.result || []);
       if (!quests.length) { body.innerHTML = '<div class="oasis-cs"><div class="oasis-cs-icon">🗺️</div><h3>No Quests</h3><p>No quests pinned on the map yet.</p></div>'; return; }
-      body.innerHTML = `<table class="oasis-table"><thead><tr><th>Quest</th><th>Difficulty</th><th>Lat</th><th>Lng</th></tr></thead><tbody>${quests.map(q=>`<tr><td>${q.name||'—'}</td><td>${q.difficulty||'—'}</td><td>${q.lat||'—'}</td><td>${q.lng||'—'}</td></tr>`).join('')}</tbody></table>`;
+      body.innerHTML = `<table class="oasis-table"><thead><tr><th>Quest</th><th>Difficulty</th><th>Lat</th><th>Lng</th></tr></thead><tbody>${quests.map(q=>`<tr><td>${oasisEscapeHtml(q.name||'—')}</td><td>${oasisEscapeHtml(q.difficulty||'—')}</td><td>${oasisEscapeHtml(q.lat||'—')}</td><td>${oasisEscapeHtml(q.lng||'—')}</td></tr>`).join('')}</tbody></table>`;
     } catch { body.innerHTML = '<div class="oasis-msg-error">Failed to load quests.</div>'; }
   }
   close() { if (!this._overlay) return; const el = this._overlay; this._overlay = null; el.classList.remove('is-open'); el.addEventListener('transitionend', () => el.remove(), { once: true }); if (this._onClose) this._onClose(); }

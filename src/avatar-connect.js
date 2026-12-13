@@ -37,7 +37,7 @@ class OasisAvatarConnect {
     if (this._session) {
       const btn = document.createElement('div');
       btn.className = 'oac-avatar-chip';
-      btn.innerHTML = `<span class="oac-avatar-icon">👤</span><span class="oac-username">${this._session.username}</span><span class="oac-karma">⚡ ${this._session.karma ?? 0}</span><button class="oac-logout-btn">Logout</button>`;
+      btn.innerHTML = `<span class="oac-avatar-icon">👤</span><span class="oac-username">${oasisEscapeHtml(this._session.username)}</span><span class="oac-karma">⚡ ${oasisEscapeHtml(this._session.karma ?? 0)}</span><button class="oac-logout-btn">Logout</button>`;
       btn.querySelector('.oac-logout-btn').addEventListener('click', () => this._logout());
       this._container.appendChild(btn);
     } else {

@@ -19,7 +19,7 @@ class OasisViewOappOnMap {
       const data = await r.json();
       const oapps = Array.isArray(data) ? data : (data.result || []);
       if (!oapps.length) { body.innerHTML = '<div class="oasis-cs"><div class="oasis-cs-icon">📦</div><h3>No OAPPs</h3><p>No OAPPs pinned on the map yet.</p></div>'; return; }
-      body.innerHTML = `<table class="oasis-table"><thead><tr><th>OAPP</th><th>Category</th><th>Lat</th><th>Lng</th></tr></thead><tbody>${oapps.map(o=>`<tr><td>${o.name||'—'}</td><td>${o.category||'—'}</td><td>${o.lat||'—'}</td><td>${o.lng||'—'}</td></tr>`).join('')}</tbody></table>`;
+      body.innerHTML = `<table class="oasis-table"><thead><tr><th>OAPP</th><th>Category</th><th>Lat</th><th>Lng</th></tr></thead><tbody>${oapps.map(o=>`<tr><td>${oasisEscapeHtml(o.name||'—')}</td><td>${oasisEscapeHtml(o.category||'—')}</td><td>${oasisEscapeHtml(o.lat||'—')}</td><td>${oasisEscapeHtml(o.lng||'—')}</td></tr>`).join('')}</tbody></table>`;
     } catch { body.innerHTML = '<div class="oasis-msg-error">Failed to load OAPPs.</div>'; }
   }
   close() { if (!this._overlay) return; const el = this._overlay; this._overlay = null; el.classList.remove('is-open'); el.addEventListener('transitionend', () => el.remove(), { once: true }); if (this._onClose) this._onClose(); }

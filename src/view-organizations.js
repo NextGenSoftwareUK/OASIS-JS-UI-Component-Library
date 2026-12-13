@@ -18,7 +18,7 @@ class OasisViewOrganizations {
       const r = await fetch(`${this._apiUrl}/api/seeds/organisations`);
       const data = await r.json(); const orgs = Array.isArray(data) ? data : (data.result || []);
       if (!orgs.length) { body.innerHTML = '<div class="oasis-cs"><div class="oasis-cs-icon">🌿</div><h3>No Organisations</h3><p>No SEEDS organisations found.</p></div>'; return; }
-      body.innerHTML = `<table class="oasis-table"><thead><tr><th>Organisation</th><th>Members</th><th>Action</th></tr></thead><tbody>${orgs.map(o=>`<tr><td>${o.name||'—'}</td><td>${o.members||'0'}</td><td><button class="oasis-btn-sm">Join</button></td></tr>`).join('')}</tbody></table>`;
+      body.innerHTML = `<table class="oasis-table"><thead><tr><th>Organisation</th><th>Members</th><th>Action</th></tr></thead><tbody>${orgs.map(o=>`<tr><td>${oasisEscapeHtml(o.name||'—')}</td><td>${oasisEscapeHtml(o.members||'0')}</td><td><button class="oasis-btn-sm">Join</button></td></tr>`).join('')}</tbody></table>`;
     } catch { body.innerHTML = '<div class="oasis-msg-error">Failed to load organisations.</div>'; }
   }
   close() { if (!this._overlay) return; const el = this._overlay; this._overlay = null; el.classList.remove('is-open'); el.addEventListener('transitionend', () => el.remove(), { once: true }); if (this._onClose) this._onClose(); }

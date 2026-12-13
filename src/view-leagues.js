@@ -31,7 +31,7 @@ class OasisViewLeagues {
       const data = await r.json();
       const leagues = Array.isArray(data) ? data : (data.result || []);
       if (!leagues.length) { body.innerHTML = '<div class="oasis-cs"><div class="oasis-cs-icon">🏆</div><h3>No Leagues</h3><p>No active leagues found.</p></div>'; return; }
-      body.innerHTML = `<table class="oasis-table"><thead><tr><th>League</th><th>Members</th><th>Season</th><th>Status</th></tr></thead><tbody>${leagues.map(l=>`<tr><td>${l.name||'—'}</td><td>${l.memberCount??0}</td><td>${l.season||'—'}</td><td><span class="oasis-badge ${l.isActive?'oasis-badge-green':'oasis-badge-yellow'}">${l.isActive?'Active':'Ended'}</span></td></tr>`).join('')}</tbody></table>`;
+      body.innerHTML = `<table class="oasis-table"><thead><tr><th>League</th><th>Members</th><th>Season</th><th>Status</th></tr></thead><tbody>${leagues.map(l=>`<tr><td>${oasisEscapeHtml(l.name||'—')}</td><td>${oasisEscapeHtml(l.memberCount??0)}</td><td>${oasisEscapeHtml(l.season||'—')}</td><td><span class="oasis-badge ${oasisEscapeHtml(l.isActive?'oasis-badge-green':'oasis-badge-yellow')}">${oasisEscapeHtml(l.isActive?'Active':'Ended')}</span></td></tr>`).join('')}</tbody></table>`;
     } catch { body.innerHTML = '<div class="oasis-msg-error">Failed to load leagues.</div>'; }
   }
   close() { if (!this._overlay) return; const el = this._overlay; this._overlay = null; el.classList.remove('is-open'); el.addEventListener('transitionend', () => el.remove(), { once: true }); if (this._onClose) this._onClose(); }

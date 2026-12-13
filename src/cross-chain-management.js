@@ -26,7 +26,7 @@ class OasisCrossChainManagement {
   _buildBody() {
     const chains = [{ name: 'Ethereum', status: 'active' }, { name: 'Holochain', status: 'active' }, { name: 'IPFS', status: 'inactive' }, { name: 'Solana', status: 'inactive' }, { name: 'ThreeFold', status: 'inactive' }];
     return `<p class="oasis-section-title">Chain Sync Status</p>
-    ${chains.map(c => `<div class="oasis-info-block" style="display:flex;align-items:center;justify-content:space-between"><div><div class="oasis-info-label">${c.name}</div><div class="oasis-info-value">Data replication ${c.status === 'active' ? 'enabled' : 'disabled'}</div></div><span class="oasis-badge ${c.status === 'active' ? 'oasis-badge-green' : 'oasis-badge-red'}">${c.status}</span></div>`).join('')}
+    ${chains.map(c => `<div class="oasis-info-block" style="display:flex;align-items:center;justify-content:space-between"><div><div class="oasis-info-label">${oasisEscapeHtml(c.name)}</div><div class="oasis-info-value">Data replication ${oasisEscapeHtml(c.status === 'active' ? 'enabled' : 'disabled')}</div></div><span class="oasis-badge ${oasisEscapeHtml(c.status === 'active' ? 'oasis-badge-green' : 'oasis-badge-red')}">${oasisEscapeHtml(c.status)}</span></div>`).join('')}
     <div style="text-align:right;margin-top:16px"><button class="oasis-btn" onclick="this.textContent='Syncing…';setTimeout(()=>this.textContent='Sync All',1500)">Sync All Chains</button></div>`;
   }
   close() { if (!this._overlay) return; const el = this._overlay; this._overlay = null; el.classList.remove('is-open'); el.addEventListener('transitionend', () => el.remove(), { once: true }); if (this._onClose) this._onClose(); }

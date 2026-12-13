@@ -38,7 +38,7 @@ class OasisSearchProfiles {
       const data = await r.json();
       const profiles = Array.isArray(data) ? data : (data.result || []);
       if (!profiles.length) res.innerHTML = '<p style="color:#7a9bbf;font-size:13px;text-align:center;margin:24px 0">No profiles found.</p>';
-      else res.innerHTML = `<table class="oasis-table"><thead><tr><th>Username</th><th>Level</th><th>XP</th><th></th></tr></thead><tbody>${profiles.map((p,i)=>`<tr><td>${p.username||'—'}</td><td>${p.level??1}</td><td>${p.xp??0}</td><td><button class="oasis-badge oasis-badge-blue" data-i="${i}">View</button></td></tr>`).join('')}</tbody></table>`;
+      else res.innerHTML = `<table class="oasis-table"><thead><tr><th>Username</th><th>Level</th><th>XP</th><th></th></tr></thead><tbody>${profiles.map((p,i)=>`<tr><td>${oasisEscapeHtml(p.username||'—')}</td><td>${oasisEscapeHtml(p.level??1)}</td><td>${oasisEscapeHtml(p.xp??0)}</td><td><button class="oasis-badge oasis-badge-blue" data-i="${oasisEscapeHtml(i)}">View</button></td></tr>`).join('')}</tbody></table>`;
       res.querySelectorAll('[data-i]').forEach(b=>b.addEventListener('click',()=>{if(this._onSelect)this._onSelect(profiles[+b.dataset.i]);this.close();}));
     } catch { res.innerHTML = '<p style="color:#ff6b6b;font-size:13px;text-align:center;margin:24px 0">Search failed.</p>'; }
     btn.textContent = 'Search'; btn.disabled = false;

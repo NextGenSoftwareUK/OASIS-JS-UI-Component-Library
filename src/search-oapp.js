@@ -23,7 +23,7 @@ class OasisSearchOAPP {
       const data = await r.json();
       const items = Array.isArray(data) ? data : (data.result || []);
       if (!items.length) { results.innerHTML = '<div class="oasis-cs"><p>No OAPPs found.</p></div>'; return; }
-      results.innerHTML = `<table class="oasis-table"><thead><tr><th>Name</th><th>Category</th><th>Version</th></tr></thead><tbody>${items.map(o=>`<tr><td>${o.name||'—'}</td><td>${o.category||'—'}</td><td>${o.version||'—'}</td></tr>`).join('')}</tbody></table>`;
+      results.innerHTML = `<table class="oasis-table"><thead><tr><th>Name</th><th>Category</th><th>Version</th></tr></thead><tbody>${items.map(o=>`<tr><td>${oasisEscapeHtml(o.name||'—')}</td><td>${oasisEscapeHtml(o.category||'—')}</td><td>${oasisEscapeHtml(o.version||'—')}</td></tr>`).join('')}</tbody></table>`;
     } catch { results.innerHTML = '<div class="oasis-msg-error">Search failed.</div>'; }
   }
   close() { if (!this._overlay) return; const el = this._overlay; this._overlay = null; el.classList.remove('is-open'); el.addEventListener('transitionend', () => el.remove(), { once: true }); if (this._onClose) this._onClose(); }

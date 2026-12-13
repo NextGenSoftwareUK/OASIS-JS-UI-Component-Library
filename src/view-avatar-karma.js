@@ -31,16 +31,16 @@ class OasisViewAvatarKarma {
       const data = await r.json();
       const k = data.result || data;
       body.innerHTML = `<div class="oasis-stat-row">
-        <div class="oasis-stat"><div class="oasis-stat-val">${k.total??0}</div><div class="oasis-stat-lbl">Total ⚡</div></div>
-        <div class="oasis-stat"><div class="oasis-stat-val">${k.thisWeek??0}</div><div class="oasis-stat-lbl">This Week</div></div>
-        <div class="oasis-stat"><div class="oasis-stat-val">${k.rank??'—'}</div><div class="oasis-stat-lbl">Rank</div></div>
+        <div class="oasis-stat"><div class="oasis-stat-val">${oasisEscapeHtml(k.total??0)}</div><div class="oasis-stat-lbl">Total ⚡</div></div>
+        <div class="oasis-stat"><div class="oasis-stat-val">${oasisEscapeHtml(k.thisWeek??0)}</div><div class="oasis-stat-lbl">This Week</div></div>
+        <div class="oasis-stat"><div class="oasis-stat-val">${oasisEscapeHtml(k.rank??'—')}</div><div class="oasis-stat-lbl">Rank</div></div>
       </div>
       <p class="oasis-section-title">Karma Breakdown</p>
-      <div class="oasis-info-block"><div class="oasis-info-label">Health</div><div class="oasis-info-value">${k.health??0}</div></div>
-      <div class="oasis-info-block"><div class="oasis-info-label">Food</div><div class="oasis-info-value">${k.food??0}</div></div>
-      <div class="oasis-info-block"><div class="oasis-info-label">Environment</div><div class="oasis-info-value">${k.environment??0}</div></div>
-      <div class="oasis-info-block"><div class="oasis-info-label">Community</div><div class="oasis-info-value">${k.community??0}</div></div>
-      <div class="oasis-info-block"><div class="oasis-info-label">Other</div><div class="oasis-info-value">${k.other??0}</div></div>`;
+      <div class="oasis-info-block"><div class="oasis-info-label">Health</div><div class="oasis-info-value">${oasisEscapeHtml(k.health??0)}</div></div>
+      <div class="oasis-info-block"><div class="oasis-info-label">Food</div><div class="oasis-info-value">${oasisEscapeHtml(k.food??0)}</div></div>
+      <div class="oasis-info-block"><div class="oasis-info-label">Environment</div><div class="oasis-info-value">${oasisEscapeHtml(k.environment??0)}</div></div>
+      <div class="oasis-info-block"><div class="oasis-info-label">Community</div><div class="oasis-info-value">${oasisEscapeHtml(k.community??0)}</div></div>
+      <div class="oasis-info-block"><div class="oasis-info-label">Other</div><div class="oasis-info-value">${oasisEscapeHtml(k.other??0)}</div></div>`;
     } catch { body.innerHTML = '<div class="oasis-msg-error">Failed to load karma data.</div>'; }
   }
   close() { if (!this._overlay) return; const el = this._overlay; this._overlay = null; el.classList.remove('is-open'); el.addEventListener('transitionend', () => el.remove(), { once: true }); if (this._onClose) this._onClose(); }

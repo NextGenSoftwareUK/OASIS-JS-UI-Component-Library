@@ -47,7 +47,7 @@ class OasisSearchData {
       const data = await r.json();
       const items = Array.isArray(data) ? data : (data.result || []);
       if (!items.length) res.innerHTML = '<p style="color:#7a9bbf;font-size:13px;text-align:center;margin:24px 0">No results found.</p>';
-      else res.innerHTML = `<table class="oasis-table"><thead><tr><th>Key</th><th>Provider</th><th>Modified</th><th></th></tr></thead><tbody>${items.map(i => `<tr><td>${i.key || '—'}</td><td><span class="oasis-badge oasis-badge-blue">${i.provider || '—'}</span></td><td>${i.modifiedDate ? new Date(i.modifiedDate).toLocaleDateString() : '—'}</td><td><button class="oasis-badge oasis-badge-green" data-idx="${items.indexOf(i)}">Select</button></td></tr>`).join('')}</tbody></table>`;
+      else res.innerHTML = `<table class="oasis-table"><thead><tr><th>Key</th><th>Provider</th><th>Modified</th><th></th></tr></thead><tbody>${items.map(i => `<tr><td>${oasisEscapeHtml(i.key || '—')}</td><td><span class="oasis-badge oasis-badge-blue">${oasisEscapeHtml(i.provider || '—')}</span></td><td>${oasisEscapeHtml(i.modifiedDate ? new Date(i.modifiedDate).toLocaleDateString() : '—')}</td><td><button class="oasis-badge oasis-badge-green" data-idx="${oasisEscapeHtml(items.indexOf(i))}">Select</button></td></tr>`).join('')}</tbody></table>`;
       res.querySelectorAll('[data-idx]').forEach(b => b.addEventListener('click', () => { if (this._onSelect) this._onSelect(items[+b.dataset.idx]); this.close(); }));
     } catch { res.innerHTML = '<div class="oasis-msg oasis-msg-error">Search failed.</div>'; }
     btn.textContent = 'Search'; btn.disabled = false;

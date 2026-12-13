@@ -134,7 +134,7 @@ class OasisSignup {
       msgEl.innerHTML = '<div class="oasis-msg oasis-msg-success">Avatar created! Check your email to verify.</div>';
       if (this._onSuccess) this._onSuccess(data);
     } catch (e) {
-      msgEl.innerHTML = `<div class="oasis-msg oasis-msg-error">${e.message}</div>`;
+      msgEl.innerHTML = `<div class="oasis-msg oasis-msg-error">${oasisEscapeHtml(e.message)}</div>`;
       btn.textContent = 'Create Avatar'; btn.disabled = false;
     }
   }

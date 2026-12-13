@@ -19,7 +19,7 @@ class OasisWallet {
       this._overlay.querySelector('#oasis-wal-bal').textContent = d.balance ?? '0';
       const txs = d.transactions || [];
       const tx = this._overlay.querySelector('#oasis-wal-tx');
-      tx.innerHTML = txs.length ? `<table class="oasis-table"><thead><tr><th>Date</th><th>Description</th><th>Amount</th></tr></thead><tbody>${txs.map(t=>`<tr><td>${t.date||'—'}</td><td>${t.desc||'—'}</td><td style="color:${t.amount>0?'#00c864':'#ff6b6b'}">${t.amount>0?'+':''}${t.amount}</td></tr>`).join('')}</tbody></table>` : '<div class="oasis-cs"><p>No transactions yet.</p></div>';
+      tx.innerHTML = txs.length ? `<table class="oasis-table"><thead><tr><th>Date</th><th>Description</th><th>Amount</th></tr></thead><tbody>${txs.map(t=>`<tr><td>${oasisEscapeHtml(t.date||'—')}</td><td>${oasisEscapeHtml(t.desc||'—')}</td><td style="color:${oasisEscapeHtml(t.amount>0?'#00c864':'#ff6b6b')}">${oasisEscapeHtml(t.amount>0?'+':'')}${oasisEscapeHtml(t.amount)}</td></tr>`).join('')}</tbody></table>` : '<div class="oasis-cs"><p>No transactions yet.</p></div>';
     } catch { this._overlay.querySelector('#oasis-wal-bal').textContent = '0'; this._overlay.querySelector('#oasis-wal-tx').innerHTML = '<div class="oasis-msg-error">Could not load wallet data.</div>'; }
   }
   close() { if (!this._overlay) return; const el = this._overlay; this._overlay = null; el.classList.remove('is-open'); el.addEventListener('transitionend', () => el.remove(), { once: true }); if (this._onClose) this._onClose(); }

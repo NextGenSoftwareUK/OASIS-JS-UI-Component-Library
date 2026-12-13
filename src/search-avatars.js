@@ -23,7 +23,7 @@ class OasisSearchAvatars {
       const data = await r.json();
       const items = Array.isArray(data) ? data : (data.result || []);
       if (!items.length) { results.innerHTML = '<div class="oasis-cs"><p>No avatars found.</p></div>'; return; }
-      results.innerHTML = `<table class="oasis-table"><thead><tr><th>Username</th><th>Email</th><th>Karma</th></tr></thead><tbody>${items.map(a=>`<tr><td>${a.username||a.name||'—'}</td><td>${a.email||'—'}</td><td>${a.karma||0}</td></tr>`).join('')}</tbody></table>`;
+      results.innerHTML = `<table class="oasis-table"><thead><tr><th>Username</th><th>Email</th><th>Karma</th></tr></thead><tbody>${items.map(a=>`<tr><td>${oasisEscapeHtml(a.username||a.name||'—')}</td><td>${oasisEscapeHtml(a.email||'—')}</td><td>${oasisEscapeHtml(a.karma||0)}</td></tr>`).join('')}</tbody></table>`;
     } catch { results.innerHTML = '<div class="oasis-msg-error">Search failed.</div>'; }
   }
   close() { if (!this._overlay) return; const el = this._overlay; this._overlay = null; el.classList.remove('is-open'); el.addEventListener('transitionend', () => el.remove(), { once: true }); if (this._onClose) this._onClose(); }

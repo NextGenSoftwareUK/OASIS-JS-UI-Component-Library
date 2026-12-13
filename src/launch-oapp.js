@@ -19,7 +19,7 @@ class OasisLaunchOAPP {
       const data = await r.json();
       const oapps = Array.isArray(data) ? data : (data.result || []);
       if (!oapps.length) { body.innerHTML = '<div class="oasis-cs"><p>No OAPPs installed. Install one first.</p></div>'; return; }
-      body.innerHTML = `<table class="oasis-table"><thead><tr><th>OAPP</th><th>Version</th><th>Action</th></tr></thead><tbody>${oapps.map(o=>`<tr><td>${o.name||'—'}</td><td>${o.version||'—'}</td><td><button class="oasis-btn-sm">▶ Launch</button></td></tr>`).join('')}</tbody></table>`;
+      body.innerHTML = `<table class="oasis-table"><thead><tr><th>OAPP</th><th>Version</th><th>Action</th></tr></thead><tbody>${oapps.map(o=>`<tr><td>${oasisEscapeHtml(o.name||'—')}</td><td>${oasisEscapeHtml(o.version||'—')}</td><td><button class="oasis-btn-sm">▶ Launch</button></td></tr>`).join('')}</tbody></table>`;
     } catch { body.innerHTML = '<div class="oasis-msg-error">Failed to load OAPPs.</div>'; }
   }
   close() { if (!this._overlay) return; const el = this._overlay; this._overlay = null; el.classList.remove('is-open'); el.addEventListener('transitionend', () => el.remove(), { once: true }); if (this._onClose) this._onClose(); }
