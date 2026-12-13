@@ -11,19 +11,20 @@ The vanilla JavaScript UI component library for the [OASIS Platform](https://oas
 npm install @oasisomniverse/js
 ```
 
-Or via CDN:
+Or via CDN, with no build step (registers every widget on `window`):
 
 ```html
-<script src="https://cdn.jsdelivr.net/npm/@oasisomniverse/js/dist/oasis.min.js"></script>
+<script type="module" src="https://cdn.jsdelivr.net/npm/@oasisomniverse/js/src/index.js"></script>
 ```
 
 ## Basic Usage
 
 ```js
-import { Login, AvatarConnect, KarmaToast } from '@oasisomniverse/js';
+import { OasisLogin, OasisKarmaToast } from '@oasisomniverse/js';
 
 // Mount a login widget into a container element
-const login = new Login('#login-container', {
+const login = new OasisLogin({
+  container: document.querySelector('#login-container'),
   apiUrl: 'https://api.web4.oasisomniverse.one',
   onSuccess: (session) => console.log('Logged in:', session)
 });
@@ -442,10 +443,16 @@ new OasisComingSoon({ container, label: 'Quests' }).mount();
 Every widget shows API data (names, emails, descriptions, NFT names, messages) as text: each value placed into markup
 goes through `oasisEscapeHtml(value)` from `src/escape.js`, which `src/index.js` loads first. If you load widget files
 one by one, load `escape.js` before them. `OasisModal`'s `content` option and `setContent(html)` are the APIs that take
-markup, so escape any API data you put in them with `oasisEscapeHtml`.
+markup, so escape any API data you put in them with `oasisEscapeHtml` (also exported by name from the package).
 `npm test` fails when a widget puts an unescaped value into `innerHTML`, `outerHTML`, `insertAdjacentHTML` or
 `setContent`, or feeds one of them anything other than a template or string literal (concatenation, a property, a
 call). A sink that takes integrator markup on purpose is marked with a `// oasis-trusted-html: <reason>` comment.
+
+## Building
+
+The widgets ship as source: each file in `src/` is a classic script that registers its class on `window`.
+`npm run build` regenerates `src/index.esm.js` (the named exports for `import { OasisLogin } from '@oasisomniverse/js'`)
+from the widget list in `src/index.js`. `npm test` fails if it is out of date or a widget is missing from `src/index.js`.
 
 ## Full Component List
 

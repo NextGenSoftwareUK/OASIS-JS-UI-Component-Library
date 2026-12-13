@@ -32,7 +32,7 @@
               ],
     "scripts":  {
                     "build":  "node scripts/build.js",
-                    "test":  "node --test test/escape.test.js"
+                    "test":  "node --test test/escape.test.js test/build.test.js"
                 },
     "peerDependencies":  {
                              "@oasisomniverse/web4-api":  ">=2.1.0"
