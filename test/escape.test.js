@@ -101,7 +101,52 @@ test('the finder reports an unescaped interpolation (the lint can fail)', () => 
   assert.equal(findUnescaped("el.insertAdjacentHTML('beforeend', `<b>${text}</b>`);").unescaped.length, 1);
 });
 
-test('no widget puts an unescaped value into innerHTML, outerHTML or insertAdjacentHTML', () => {
+test('numbers, zero and plain text from the API still render', async () => {
+  const dom = load('view-avatar.js');
+  dom.window.fetch = async () => ({ json: async () => ({ result: { username: 'bob', firstName: 'Bo', karma: 0, level: 5, xp: 12, description: 'Fish & chips' } }) });
+  const w = new dom.window.OasisViewAvatar({ avatarId: '1' });
+  w.open();
+  await settle(dom);
+  const vals = [...w._overlay.querySelectorAll('.oasis-stat-val')].map((e) => e.textContent);
+  assert.deepEqual(vals, ['0', '5', '12']);
+  assert.match(w._overlay.textContent, /@bob/);
+  assert.match(w._overlay.textContent, /Fish & chips/);
+});
+
+test('OasisModal renders its content option as markup and escapes the title', () => {
+  const dom = load('oasis-modal.js');
+  const m = new dom.window.OasisModal({ title: EVIL, content: '<p id="from-integrator">Hello</p>' });
+  assert.equal(m._el.querySelector('#from-integrator').textContent, 'Hello');
+  assert.equal(m._el.querySelector('.oasis-modal-title img'), null);
+  assert.ok(m._el.querySelector('.oasis-modal-title').textContent.includes('<img src=x'));
+});
+
+test('avatar-connect opens a working login form in OasisModal', () => {
+  const dom = load('oasis-modal.js', 'avatar-connect.js');
+  const container = dom.window.document.createElement('div');
+  dom.window.document.body.appendChild(container);
+  const w = new dom.window.OasisAvatarConnect({ container });
+  container.querySelector('.oac-login-btn').click();
+  assert.ok(dom.window.document.getElementById('oac-submit'), 'the Beam In button is a real element, not escaped text');
+  assert.ok(dom.window.document.getElementById('oac-password'));
+  assert.ok(w);
+});
+
+test('the finder also reports sinks it cannot see into', () => {
+  const n = (src) => findUnescaped(src).unescaped.length;
+  assert.equal(n("el.innerHTML = '<b>' + a.name + '</b>';"), 1, 'string concatenation');
+  assert.equal(n('el.innerHTML = data.html;'), 1, 'a property');
+  assert.equal(n('el.innerHTML = this._render(x);'), 1, 'a call');
+  assert.equal(n('function f(h) { el.innerHTML = h; }'), 1, 'a parameter');
+  assert.equal(n('let html = ""; html += `<b>${a.name}</b>`; el.innerHTML = html;'), 1, 'a variable extended with +=');
+  assert.equal(n("t.insertAdjacentHTML('beforeend', '<b>' + x);"), 1, 'insertAdjacentHTML with concatenation');
+  assert.equal(n('m.setContent(`<b>${a.name}</b>`);'), 1, 'OasisModal.setContent');
+  assert.equal(n('el.innerHTML = x.length ? `<b>${oasisEscapeHtml(a)}</b>` : "<i>none</i>";'), 0);
+  assert.equal(n('let html = `<b>${oasisEscapeHtml(a)}</b>`; el.innerHTML = html;'), 0);
+  assert.equal(n('el.innerHTML = html; // oasis-trusted-html: integrator markup'), 0);
+});
+
+test('no widget puts an unescaped value into innerHTML, outerHTML, insertAdjacentHTML or setContent', () => {
   const bad = [];
   for (const f of fs.readdirSync(SRC).filter((x) => x.endsWith('.js'))) {
     const { unescaped } = findUnescaped(fs.readFileSync(path.join(SRC, f), 'utf8'));

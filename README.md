@@ -441,9 +441,11 @@ new OasisComingSoon({ container, label: 'Quests' }).mount();
 
 Every widget shows API data (names, emails, descriptions, NFT names, messages) as text: each value placed into markup
 goes through `oasisEscapeHtml(value)` from `src/escape.js`, which `src/index.js` loads first. If you load widget files
-one by one, load `escape.js` before them. `OasisModal.setContent(html)` is the one API that takes markup, so escape any
-API data you put in it with `oasisEscapeHtml`. `npm test` fails when a widget interpolates an unescaped value into
-`innerHTML`, `outerHTML` or `insertAdjacentHTML`.
+one by one, load `escape.js` before them. `OasisModal`'s `content` option and `setContent(html)` are the APIs that take
+markup, so escape any API data you put in them with `oasisEscapeHtml`.
+`npm test` fails when a widget puts an unescaped value into `innerHTML`, `outerHTML`, `insertAdjacentHTML` or
+`setContent`, or feeds one of them anything other than a template or string literal (concatenation, a property, a
+call). A sink that takes integrator markup on purpose is marked with a `// oasis-trusted-html: <reason>` comment.
 
 ## Full Component List
 

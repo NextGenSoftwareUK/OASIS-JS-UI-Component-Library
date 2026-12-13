@@ -3,6 +3,7 @@
  * Usage:
  *   const modal = new OasisModal({ title: 'My Modal', content: '<p>Hello</p>' })
  *   modal.open()  /  modal.close()  /  modal.destroy()
+ * `content` and setContent(html) take markup: escape any API data in them with oasisEscapeHtml.
  */
 class OasisModal {
   constructor({ title = '', content = '', accentColor = '#00c8ff', onClose = null } = {}) {
@@ -23,9 +24,11 @@ class OasisModal {
           <span class="oasis-modal-title" style="color:${oasisEscapeHtml(this._accent)}">${oasisEscapeHtml(this._title)}</span>
           <button class="oasis-modal-close" aria-label="Close">&#x2715;</button>
         </div>
-        <div class="oasis-modal-body">${oasisEscapeHtml(this._content)}</div>
+        <div class="oasis-modal-body"></div>
       </div>
     `;
+    // `content` is markup from the integrator, like setContent(html): it is inserted as HTML, not escaped.
+    el.querySelector('.oasis-modal-body').innerHTML = this._content; // oasis-trusted-html: integrator markup
     el.querySelector('.oasis-modal-close').addEventListener('click', () => this.close());
     el.addEventListener('click', e => { if (e.target === el) this.close(); });
     document.addEventListener('keydown', this._onKey = e => { if (e.key === 'Escape') this.close(); });
@@ -53,7 +56,7 @@ class OasisModal {
 
   /** `html` is inserted as markup: the caller must escape any API data in it (use oasisEscapeHtml). */
   setContent(html) {
-    this._el.querySelector('.oasis-modal-body').innerHTML = html;
+    this._el.querySelector('.oasis-modal-body').innerHTML = html; // oasis-trusted-html: integrator markup
   }
 
   open() {

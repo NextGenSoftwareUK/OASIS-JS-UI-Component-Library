@@ -1,6 +1,6 @@
 'use strict';
 
-const SINK=/(?:innerHTML|outerHTML)\s*\+?=(?!=)|insertAdjacentHTML\s*\(/g;
+const SINK=/(?:innerHTML|outerHTML)\s*\+?=(?!=)|insertAdjacentHTML\s*\(|\.setContent\s*\(/g;
 // skip a string/template/comment starting at i, return end index (exclusive) or i if none
 function skipStr(s,i){
   const c=s[i];
@@ -82,30 +82,72 @@ function processRegion(s,a,b,file,seen){
   }
 }
 
+// A sink line that ends with this comment takes markup on purpose (OasisModal content and setContent(html)).
+const TRUSTED = /\/\/\s*oasis-trusted-html\b/;
+const LIT = '\u0000';
+
+/** The expression with every string, template and comment replaced by LIT, whitespace collapsed. */
+function shapeOf(t) {
+  let out = '', i = 0;
+  while (i < t.length) { const e = skipStr(t, i); if (e !== i) { if (t[i] !== '/') out += LIT; i = e; continue; } out += t[i]; i++; }
+  return out.replace(/\s+/g, ' ').trim();
+}
+
 /**
- * Finds interpolations that reach innerHTML / outerHTML / insertAdjacentHTML without oasisEscapeHtml().
+ * Only a literal (string or template) or `condition ? literal : literal` may reach a sink. Anything else
+ * (concatenation, a call, a property, a parameter) hides what it holds from this check, so it is reported.
+ */
+function literalShape(t) {
+  const sh = shapeOf(t);
+  if (sh === LIT) return true;
+  const m = /^([^?:+\u0000]+)\?\s*\u0000\s*:\s*\u0000$/.exec(sh);
+  return !!m;
+}
+
+/**
+ * Finds interpolations that reach innerHTML / outerHTML / insertAdjacentHTML / setContent without oasisEscapeHtml().
  * Returns { unescaped: [{ line, text }], flags: [...] }. Template parts that build markup themselves
- * (nested templates, .join(), this._method() bodies, plain numbers) are followed, not reported.
+ * (nested templates, .join(), this._method() bodies, plain numbers) are followed, not reported. A sink fed by
+ * anything other than a literal, a ternary of literals or a variable declared from one (and only extended with
+ * += of one) is reported as well, unless its line carries the oasis-trusted-html comment.
  */
 function findUnescaped(s) {
   s = s.replace(/\r\n/g, '\n');
   edits = []; flags = [];
+  const opaque = [];
   const seen = new Set(); let m; SINK.lastIndex = 0;
   const file = 'x';
-  while ((m = SINK.exec(s))) {
-    const isCall = m[0].startsWith('insertAdjacentHTML');
-    let st = m.index + m[0].length, end;
-    if (isCall) {
-      let d = 0, i = st;
-      while (i < s.length) { const e = skipStr(s, i); if (e !== i) { i = e; continue; } if (s[i] === ',' && d === 0) { i++; break; } i++; }
-      st = i; end = rhsEnd(s, st, true);
-    } else end = rhsEnd(s, st, false);
-    const t = s.slice(st, end).trim();
-    if (/^[A-Za-z_$][\w$.]*$/.test(t)) { flags.push('identifier rhs ' + t); const r = declRegion(s, t); if (r && !seen.has(r[0])) { seen.add(r[0]); processRegion(s, r[0], r[1], file, seen); } continue; }
+  const check = (st, end) => {
+    if (!literalShape(s.slice(st, end))) { opaque.push(st); return; }
     processRegion(s, st, end, file, seen);
+  };
+  while ((m = SINK.exec(s))) {
+    const kind = m[0].startsWith('insertAdjacentHTML') ? 'insert' : m[0].startsWith('.setContent') ? 'call' : 'assign';
+    let st = m.index + m[0].length, end;
+    if (kind === 'insert') {
+      let i = st;
+      while (i < s.length) { const e = skipStr(s, i); if (e !== i) { i = e; continue; } if (s[i] === ',') { i++; break; } i++; }
+      st = i;
+    }
+    end = rhsEnd(s, st, kind !== 'assign');
+    const lineEnd = s.indexOf('\n', end);
+    if (TRUSTED.test(s.slice(s.lastIndexOf('\n', m.index) + 1, lineEnd < 0 ? s.length : lineEnd))) { flags.push('trusted sink'); continue; }
+    while (st < end && /\s/.test(s[st])) st++;
+    const t = s.slice(st, end).trim();
+    if (/^[A-Za-z_$][\w$]*$/.test(t)) {
+      flags.push('identifier rhs ' + t);
+      const r = declRegion(s, t);
+      if (!r) { opaque.push(st); continue; }
+      if (!seen.has('decl:' + r[0])) { seen.add('decl:' + r[0]); check(r[0], r[1]); }
+      const plus = new RegExp('(?<![\\w$.])' + t + '\\s*\\+=\\s*', 'g'); let p;
+      while ((p = plus.exec(s))) { const a = p.index + p[0].length; if (!seen.has('add:' + a)) { seen.add('add:' + a); check(a, rhsEnd(s, a, false)); } }
+      continue;
+    }
+    check(st, end);
   }
-  const unescaped = [...new Set(edits.filter(e => e[1] === 'oasisEscapeHtml(').map(e => e[0]))]
-    .map(p => ({ line: s.slice(0, p).split('\n').length, text: s.slice(p, p + 60) }));
+  const at = (p) => ({ line: s.slice(0, p).split('\n').length, text: s.slice(p, p + 60) });
+  const unescaped = [...new Set(edits.filter(e => e[1] === 'oasisEscapeHtml(').map(e => e[0]))].map(at)
+    .concat(opaque.map((p) => ({ ...at(p), text: 'sink fed by a non-literal expression: ' + s.slice(p, p + 40) })));
   return { unescaped, flags };
 }
 
