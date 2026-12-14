@@ -11,6 +11,20 @@ The vanilla JavaScript UI component library for the [OASIS Platform](https://oas
 npm install @oasisomniverse/js
 ```
 
+The package is ES-module only and ships its source, with no bundle. Import it from an ES module (a browser
+`<script type="module">`, a bundler, or Node with a DOM) through its package entry:
+
+```js
+import { OasisLogin } from '@oasisomniverse/js';
+```
+
+- `require('@oasisomniverse/js')` is not supported: there is no CommonJS build.
+- There are no per-widget subpaths such as `@oasisomniverse/js/widgets/login`. Import the named class from the
+  package entry; the entry loads `escape.js` first, which every widget needs.
+- The only other export is `@oasisomniverse/js/messaging` (see Offline-first messaging below).
+- The widgets use the browser DOM and `window` when imported, so import them in a browser, or after a DOM
+  such as jsdom has set `window`, `document` and `customElements`.
+
 Or via CDN, with no build step (registers every widget on `window`):
 
 ```html
@@ -454,7 +468,8 @@ the request to another route. Query values go through `encodeURIComponent`. `npm
 
 ## Building
 
-The widgets ship as source: each file in `src/` is a classic script that registers its class on `window`.
+The widgets ship as source, with no bundle: each file in `src/` registers its class on `window`, and `src/package.json`
+marks the folder as ES modules.
 `npm run build` regenerates `src/index.esm.js` (the named exports for `import { OasisLogin } from '@oasisomniverse/js'`)
 from the widget list in `src/index.js`. `npm test` fails if it is out of date or a widget is missing from `src/index.js`.
 
